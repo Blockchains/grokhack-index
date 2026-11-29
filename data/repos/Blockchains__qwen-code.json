@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T15:56:51Z",
  "description": "An open-source AI coding agent that lives in your terminal.",
  "commit": "17c182eda0226844d7af533a52dd3ed8b956ee7b",
- "indexed_at": "2026-11-28T10:55:58Z",
+ "indexed_at": "2026-11-29T11:02:00Z",
  "status": "ok",
  "clone_kb": 319860,
- "seconds": 58.3,
+ "seconds": 72.6,
  "files_scanned": 10038,
  "languages": {
   "TypeScript": 6630,
