@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-03T03:26:57Z",
  "description": "Algorithm powering the For You feed on X",
  "commit": "b412112d03f27acbfd668e0cc040abcafa1080c1",
- "indexed_at": "2026-11-29T10:57:04Z",
+ "indexed_at": "2026-11-30T12:15:58Z",
  "status": "ok",
  "clone_kb": 26604,
- "seconds": 5.9,
+ "seconds": 9.7,
  "files_scanned": 1933,
  "languages": {
   "Scala": 568,
