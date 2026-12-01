@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-02T01:53:01Z",
  "description": "A collection of pragmatic, real-world examples guiding you from basic to advanced use of xAI's Grok APIs.",
  "commit": "a9bb07acd488d9b619806607e880ded8268ba640",
- "indexed_at": "2026-11-30T12:15:50Z",
+ "indexed_at": "2026-12-01T19:52:34Z",
  "status": "ok",
  "clone_kb": 3832,
- "seconds": 1.6,
+ "seconds": 1.4,
  "files_scanned": 163,
  "languages": {
   "TypeScript": 42,

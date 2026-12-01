@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-11-30T12:24:12Z",
+ "generated_at": "2026-12-01T19:59:03Z",
  "repos_listed": 99,
  "repos_indexed_ok": 99,
  "repos_failed": [],
  "repos_with_grok_surface": 98,
  "grok_files": 4180,
  "files_scanned": 332422,
- "clone_mb_total": 16306.1,
+ "clone_mb_total": 16304.2,
  "parts": 619,
  "parts_by_type": {
   "repo-surface": 98,
@@ -135,5 +135,5 @@
   "MAXAI_MODELS": 1,
   "VERTEX_XAI_MODELS": 1
  },
- "run_seconds": 503.9
+ "run_seconds": 390.7
 }
