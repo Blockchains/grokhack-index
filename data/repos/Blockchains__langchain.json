@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T10:17:02Z",
  "description": "The agent engineering platform.",
  "commit": "57236d55d9ffc8634bda987861e6fce460aff268",
- "indexed_at": "2026-12-03T01:02:35Z",
+ "indexed_at": "2026-12-04T03:33:48Z",
  "status": "ok",
  "clone_kb": 72220,
- "seconds": 39.8,
+ "seconds": 31.1,
  "files_scanned": 2863,
  "languages": {
   "Python": 2615,
