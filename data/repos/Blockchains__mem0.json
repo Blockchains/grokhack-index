@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-01T20:07:39Z",
  "description": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.",
  "commit": "abb81c88e1f738a8117d8293530fbc31a5ef8fd9",
- "indexed_at": "2026-12-04T03:34:29Z",
+ "indexed_at": "2026-12-05T11:09:51Z",
  "status": "ok",
  "clone_kb": 57912,
- "seconds": 18.4,
+ "seconds": 14.1,
  "files_scanned": 1603,
  "languages": {
   "TypeScript": 591,

@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T08:36:00Z",
  "description": "PraisonAI \ud83e\udd9e \u2014 Hire a 24/7 AI Workforce. Stop writing boilerplate and start shipping autonomous self-improving agents that research, plan, code, and execute tasks. Deployed in 5 lines of code with built-in memory, RAG, and support for 100+ LLMs.",
  "commit": "e49b254509c3eaca45a688daccf046a270fd382c",
- "indexed_at": "2026-12-04T03:36:53Z",
+ "indexed_at": "2026-12-05T11:11:32Z",
  "status": "ok",
- "clone_kb": 148352,
- "seconds": 34.2,
+ "clone_kb": 148348,
+ "seconds": 21.6,
  "files_scanned": 6409,
  "languages": {
   "Python": 4876,
