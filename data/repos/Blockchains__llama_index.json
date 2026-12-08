@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-01T18:39:47Z",
  "description": "LlamaIndex is the document processing platform for AI",
  "commit": "962940ddc079cc21701d28d1237c84c82a7c5164",
- "indexed_at": "2026-12-07T12:05:18Z",
+ "indexed_at": "2026-12-08T13:41:12Z",
  "status": "ok",
- "clone_kb": 893600,
- "seconds": 108.6,
+ "clone_kb": 893332,
+ "seconds": 85.2,
  "files_scanned": 6436,
  "languages": {
   "Python": 3772,

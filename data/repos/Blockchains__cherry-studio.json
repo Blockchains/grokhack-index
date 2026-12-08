@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T12:52:09Z",
  "description": "AI productivity studio with smart chat, autonomous agents, and 300+ assistants. Unified access to frontier LLMs",
  "commit": "50d69b685697a8c3a634bc8b4f19ce3978768423",
- "indexed_at": "2026-12-07T12:11:01Z",
+ "indexed_at": "2026-12-08T13:47:15Z",
  "status": "ok",
  "clone_kb": 154756,
- "seconds": 78.9,
+ "seconds": 73.7,
  "files_scanned": 8964,
  "languages": {
   "TypeScript": 8338,
