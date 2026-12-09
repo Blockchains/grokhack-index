@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-01T13:16:08Z",
  "description": "Claude Code plugin that asks several AI coding agents the same question and shows their answers side by side. Gemini, OpenAI, Grok, Perplexity, Kimi and any model OpenRouter routes to over API; codex, antigravity, grok, kimi and cursor CLIs on subscription auth; ollama locally. Codex specialists take coding tasks on their own branch (experimental).",
  "commit": "5e4267ceddd7f316d2e508db894141ffe9621950",
- "indexed_at": "2026-12-08T13:40:56Z",
+ "indexed_at": "2026-12-09T15:28:17Z",
  "status": "ok",
  "clone_kb": 6480,
- "seconds": 3.2,
+ "seconds": 2.1,
  "files_scanned": 170,
  "languages": {
   "TypeScript": 30,
@@ -20,8 +20,8 @@
  "grok_files": 14,
  "grok_files_by_kind": {
   "doc": 6,
-  "test": 1,
-  "source": 7
+  "source": 7,
+  "test": 1
  },
  "hosts": {
   "api.x.ai": 2
@@ -47,9 +47,9 @@
  },
  "features": {
   "anthropic_compatible": 2,
+  "mcp": 1,
   "reasoning": 1,
   "vision": 1,
-  "mcp": 1,
   "voice_realtime": 1
  },
  "sdk_exports": [],
@@ -126,18 +126,6 @@
    ]
   },
   {
-   "path": "mods/council-pane/tests/view.test.ts",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 285,
-   "endpoints": [],
-   "models": [
-    "grok-4.6"
-   ],
-   "env": [],
-   "features": []
-  },
-  {
    "path": "skills/provider-integration/SKILL.md",
    "kind": "doc",
    "lang": null,
@@ -163,22 +151,6 @@
    "env": [],
    "features": [
     "structured_output"
-   ]
-  },
-  {
-   "path": "docs/ARCHITECTURE.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 757,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "structured_output",
-    "vision"
    ]
   },
   {
@@ -209,6 +181,20 @@
    "features": []
   },
   {
+   "path": "scripts/providers/grok-cli.sh",
+   "kind": "source",
+   "lang": null,
+   "lines": 93,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "mcp"
+   ]
+  },
+  {
    "path": "scripts/providers/grok.sh",
    "kind": "source",
    "lang": null,
@@ -227,20 +213,6 @@
    "features": [
     "reasoning",
     "vision"
-   ]
-  },
-  {
-   "path": "scripts/providers/grok-cli.sh",
-   "kind": "source",
-   "lang": null,
-   "lines": 93,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "mcp"
    ]
   },
   {
@@ -282,6 +254,34 @@
    "features": [
     "anthropic_compatible",
     "voice_realtime"
+   ]
+  },
+  {
+   "path": "mods/council-pane/tests/view.test.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 285,
+   "endpoints": [],
+   "models": [
+    "grok-4.6"
+   ],
+   "env": [],
+   "features": []
+  },
+  {
+   "path": "docs/ARCHITECTURE.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 757,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible",
+    "structured_output",
+    "vision"
    ]
   }
  ]

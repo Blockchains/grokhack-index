@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-03T03:26:57Z",
  "description": "Algorithm powering the For You feed on X",
  "commit": "b412112d03f27acbfd668e0cc040abcafa1080c1",
- "indexed_at": "2026-12-08T13:39:55Z",
+ "indexed_at": "2026-12-09T15:27:29Z",
  "status": "ok",
  "clone_kb": 26604,
- "seconds": 10.0,
+ "seconds": 11.0,
  "files_scanned": 1933,
  "languages": {
   "Scala": 568,
@@ -22,14 +22,12 @@
  },
  "grok_files": 5,
  "grok_files_by_kind": {
-  "doc": 1,
-  "source": 4
+  "source": 4,
+  "doc": 1
  },
  "hosts": {},
  "endpoints": {},
  "models": {
-  "grok-1": 1,
-  "grok-imagine": 1,
   "grok-4-1-fast-hedgehog": 1,
   "grok-4-1-fast-hedgehog-critical": 1,
   "grok-4-1-fast-x-algo": 1,
@@ -41,7 +39,9 @@
   "grok-4-mini": 1,
   "grok-4-mini-critical": 1,
   "grok-420-reasoning-internal": 1,
-  "grok-420-reasoning-x-algo": 1
+  "grok-420-reasoning-x-algo": 1,
+  "grok-1": 1,
+  "grok-imagine": 1
  },
  "env_vars": {
   "XAI_API_KEY": 2,
@@ -57,10 +57,10 @@
   "grpc": 3,
   "reasoning": 2,
   "vision": 2,
-  "image_generation": 1,
   "embeddings": 1,
   "live_search": 1,
-  "tool_calling": 1
+  "tool_calling": 1,
+  "image_generation": 1
  },
  "sdk_exports": [
   {
@@ -96,35 +96,6 @@
   }
  ],
  "files": [
-  {
-   "path": "phoenix/README.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 449,
-   "endpoints": [],
-   "models": [
-    "grok-1"
-   ],
-   "env": [],
-   "features": [
-    "embeddings",
-    "grpc"
-   ]
-  },
-  {
-   "path": "phoenix/crates/serving/xai-recsys-proto/src/installed_apps.rs",
-   "kind": "source",
-   "lang": "Rust",
-   "lines": 229,
-   "endpoints": [],
-   "models": [
-    "grok-imagine"
-   ],
-   "env": [],
-   "features": [
-    "image_generation"
-   ]
-  },
   {
    "path": "grox/config/config.py",
    "kind": "source",
@@ -190,6 +161,35 @@
    "features": [
     "grpc",
     "vision"
+   ]
+  },
+  {
+   "path": "phoenix/README.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 449,
+   "endpoints": [],
+   "models": [
+    "grok-1"
+   ],
+   "env": [],
+   "features": [
+    "embeddings",
+    "grpc"
+   ]
+  },
+  {
+   "path": "phoenix/crates/serving/xai-recsys-proto/src/installed_apps.rs",
+   "kind": "source",
+   "lang": "Rust",
+   "lines": 229,
+   "endpoints": [],
+   "models": [
+    "grok-imagine"
+   ],
+   "env": [],
+   "features": [
+    "image_generation"
    ]
   }
  ]

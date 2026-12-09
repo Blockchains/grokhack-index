@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-02T09:55:48Z",
  "description": "Official Compound Engineering plugin for Claude Code, Codex, Cursor, and more",
  "commit": "9af474a70e7f2a844338519ad9e92aafbd92d4fb",
- "indexed_at": "2026-12-08T13:45:13Z",
+ "indexed_at": "2026-12-09T15:32:41Z",
  "status": "ok",
  "clone_kb": 28808,
- "seconds": 21.0,
+ "seconds": 12.7,
  "files_scanned": 1401,
  "languages": {
   "TypeScript": 283,
@@ -21,9 +21,9 @@
  },
  "grok_files": 18,
  "grok_files_by_kind": {
+  "test": 5,
   "source": 5,
-  "doc": 8,
-  "test": 5
+  "doc": 8
  },
  "hosts": {},
  "endpoints": {},
@@ -32,10 +32,10 @@
   "grok-4.7": 7,
   "grok-4.6": 6,
   "grok-4.6-build": 3,
-  "grok-4": 2,
-  "grok-4.6-high": 2,
   "grok-429-stub-counter": 2,
   "grok-529-stub-counter": 2,
+  "grok-4.6-high": 2,
+  "grok-4": 2,
   "grok-4.5": 2,
   "grok-4.5-high": 2
  },
@@ -55,113 +55,20 @@
  "snippets": [],
  "files": [
   {
-   "path": "skills/ce-pov/scripts/cross-model-pov.sh",
-   "kind": "source",
-   "lang": null,
-   "lines": 982,
+   "path": "tests/skills/ce-doc-review-cross-model-routes.test.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 1581,
    "endpoints": [],
    "models": [
     "grok-4.7",
-    "grok-4.7-xhigh"
-   ],
-   "env": [
-    "M_GROK",
-    "M_GROK_CURSOR"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "mcp",
-    "reasoning",
-    "structured_output",
-    "voice_realtime"
-   ]
-  },
-  {
-   "path": "skills/ce-work/scripts/cross-model-work.sh",
-   "kind": "source",
-   "lang": null,
-   "lines": 1002,
-   "endpoints": [],
-   "models": [
-    "grok-4",
-    "grok-4.7",
-    "grok-4.7-xhigh"
-   ],
-   "env": [
-    "M_GROK_CURSOR"
-   ],
-   "features": [
-    "reasoning"
-   ]
-  },
-  {
-   "path": "skills/ce-work/scripts/unit_workspace_state.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 1060,
-   "endpoints": [],
-   "models": [
-    "grok-4",
-    "grok-4.7-xhigh"
+    "grok-4.7-xhigh",
+    "grok-429-stub-counter",
+    "grok-529-stub-counter"
    ],
    "env": [],
-   "features": []
-  },
-  {
-   "path": "skills/ce-code-review/scripts/cross-model-adversarial-review.sh",
-   "kind": "source",
-   "lang": null,
-   "lines": 1304,
-   "endpoints": [],
-   "models": [
-    "grok-4.7",
-    "grok-4.7-xhigh"
-   ],
-   "env": [
-    "M_GROK",
-    "M_GROK_CURSOR"
-   ],
    "features": [
     "anthropic_compatible",
-    "mcp",
-    "reasoning",
-    "structured_output"
-   ]
-  },
-  {
-   "path": "skills/ce-doc-review/references/cross-model-review.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 185,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "M_GROK",
-    "M_GROK_CURSOR"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "mcp",
-    "voice_realtime"
-   ]
-  },
-  {
-   "path": "skills/ce-doc-review/scripts/cross-model-doc-review.sh",
-   "kind": "source",
-   "lang": null,
-   "lines": 1283,
-   "endpoints": [],
-   "models": [
-    "grok-4.7",
-    "grok-4.7-xhigh"
-   ],
-   "env": [
-    "M_GROK",
-    "M_GROK_CURSOR"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "mcp",
     "reasoning",
     "structured_output"
    ]
@@ -179,25 +86,6 @@
    ],
    "env": [],
    "features": [
-    "structured_output"
-   ]
-  },
-  {
-   "path": "tests/skills/ce-doc-review-cross-model-routes.test.ts",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 1581,
-   "endpoints": [],
-   "models": [
-    "grok-4.7",
-    "grok-4.7-xhigh",
-    "grok-429-stub-counter",
-    "grok-529-stub-counter"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "reasoning",
     "structured_output"
    ]
   },
@@ -256,6 +144,146 @@
    ]
   },
   {
+   "path": "skills/ce-doc-review/scripts/cross-model-doc-review.sh",
+   "kind": "source",
+   "lang": null,
+   "lines": 1283,
+   "endpoints": [],
+   "models": [
+    "grok-4.7",
+    "grok-4.7-xhigh"
+   ],
+   "env": [
+    "M_GROK",
+    "M_GROK_CURSOR"
+   ],
+   "features": [
+    "anthropic_compatible",
+    "mcp",
+    "reasoning",
+    "structured_output"
+   ]
+  },
+  {
+   "path": "skills/ce-doc-review/references/cross-model-review.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 185,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "M_GROK",
+    "M_GROK_CURSOR"
+   ],
+   "features": [
+    "anthropic_compatible",
+    "mcp",
+    "voice_realtime"
+   ]
+  },
+  {
+   "path": "skills/ce-work/scripts/cross-model-work.sh",
+   "kind": "source",
+   "lang": null,
+   "lines": 1002,
+   "endpoints": [],
+   "models": [
+    "grok-4",
+    "grok-4.7",
+    "grok-4.7-xhigh"
+   ],
+   "env": [
+    "M_GROK_CURSOR"
+   ],
+   "features": [
+    "reasoning"
+   ]
+  },
+  {
+   "path": "skills/ce-work/scripts/unit_workspace_state.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 1060,
+   "endpoints": [],
+   "models": [
+    "grok-4",
+    "grok-4.7-xhigh"
+   ],
+   "env": [],
+   "features": []
+  },
+  {
+   "path": "skills/ce-code-review/scripts/cross-model-adversarial-review.sh",
+   "kind": "source",
+   "lang": null,
+   "lines": 1304,
+   "endpoints": [],
+   "models": [
+    "grok-4.7",
+    "grok-4.7-xhigh"
+   ],
+   "env": [
+    "M_GROK",
+    "M_GROK_CURSOR"
+   ],
+   "features": [
+    "anthropic_compatible",
+    "mcp",
+    "reasoning",
+    "structured_output"
+   ]
+  },
+  {
+   "path": "skills/ce-pov/scripts/cross-model-pov.sh",
+   "kind": "source",
+   "lang": null,
+   "lines": 982,
+   "endpoints": [],
+   "models": [
+    "grok-4.7",
+    "grok-4.7-xhigh"
+   ],
+   "env": [
+    "M_GROK",
+    "M_GROK_CURSOR"
+   ],
+   "features": [
+    "anthropic_compatible",
+    "mcp",
+    "reasoning",
+    "structured_output",
+    "voice_realtime"
+   ]
+  },
+  {
+   "path": "docs/plans/ce-code-review-reviewer-consolidation-and-standards-file.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 195,
+   "endpoints": [],
+   "models": [
+    "grok-4.6"
+   ],
+   "env": [],
+   "features": [
+    "voice_realtime"
+   ]
+  },
+  {
+   "path": "docs/plans/2026-08-21-phase-loaded-skill-kernels-eval-report.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 362,
+   "endpoints": [],
+   "models": [
+    "grok-4.6-build"
+   ],
+   "env": [],
+   "features": [
+    "structured_output"
+   ]
+  },
+  {
    "path": "docs/plans/2026-07-13-002-feat-code-review-cross-model-provider-port-plan.md",
    "kind": "doc",
    "lang": null,
@@ -290,49 +318,6 @@
    ]
   },
   {
-   "path": "docs/plans/ce-code-review-reviewer-consolidation-and-standards-file.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 195,
-   "endpoints": [],
-   "models": [
-    "grok-4.6"
-   ],
-   "env": [],
-   "features": [
-    "voice_realtime"
-   ]
-  },
-  {
-   "path": "docs/plans/2026-08-21-phase-loaded-skill-kernels-eval-report.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 362,
-   "endpoints": [],
-   "models": [
-    "grok-4.6-build"
-   ],
-   "env": [],
-   "features": [
-    "structured_output"
-   ]
-  },
-  {
-   "path": "docs/solutions/integration-issues/grok-camelcase-structuredoutput-and-nonfinal-peer-position.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 55,
-   "endpoints": [],
-   "models": [
-    "grok-4.6"
-   ],
-   "env": [],
-   "features": [
-    "structured_output",
-    "voice_realtime"
-   ]
-  },
-  {
    "path": "docs/solutions/skill-design/prose-cannot-validate-caller-control-data-byte-for-byte.md",
    "kind": "doc",
    "lang": null,
@@ -358,6 +343,21 @@
    ],
    "env": [],
    "features": []
+  },
+  {
+   "path": "docs/solutions/integration-issues/grok-camelcase-structuredoutput-and-nonfinal-peer-position.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 55,
+   "endpoints": [],
+   "models": [
+    "grok-4.6"
+   ],
+   "env": [],
+   "features": [
+    "structured_output",
+    "voice_realtime"
+   ]
   }
  ]
 }

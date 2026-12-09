@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T14:28:02Z",
  "description": "\ud83d\udc96\ud83e\uddf8 Self hosted, you-owned Grok Companion, a container of souls of waifu, cyber livings to bring them into our worlds, wishing to achieve Neuro-sama's altitude. Capable of realtime voice chat, Minecraft, Factorio playing. Web / macOS / Windows supported.",
  "commit": "7684415927147a8f64bb442ff0069c33816efedd",
- "indexed_at": "2026-12-08T13:47:02Z",
+ "indexed_at": "2026-12-09T15:34:54Z",
  "status": "ok",
  "clone_kb": 960356,
- "seconds": 59.3,
+ "seconds": 62.9,
  "files_scanned": 5029,
  "languages": {
   "TypeScript": 2728,
@@ -60,10 +60,10 @@
  ],
  "files": [
   {
-   "path": "packages/stage-ui/src/stores/providers/onboarding-save.browser.test.ts",
+   "path": "packages/stage-ui/src/components/scenarios/dialogs/onboarding/onboarding.browser.test.ts",
    "kind": "test",
    "lang": "TypeScript",
-   "lines": 114,
+   "lines": 205,
    "endpoints": [],
    "models": [
     "grok-4.5",
@@ -75,10 +75,10 @@
    ]
   },
   {
-   "path": "packages/stage-ui/src/components/scenarios/dialogs/onboarding/onboarding.browser.test.ts",
+   "path": "packages/stage-ui/src/stores/providers/onboarding-save.browser.test.ts",
    "kind": "test",
    "lang": "TypeScript",
-   "lines": 205,
+   "lines": 114,
    "endpoints": [],
    "models": [
     "grok-4.5",
@@ -112,7 +112,7 @@
    "features": []
   },
   {
-   "path": "docs/content/en/docs/manual/config/providers/consciousness/xai.md",
+   "path": "docs/content/ko/docs/manual/config/providers/consciousness/xai.md",
    "kind": "doc",
    "lang": null,
    "lines": 35,
@@ -122,7 +122,7 @@
    "features": []
   },
   {
-   "path": "docs/content/ko/docs/manual/config/providers/consciousness/xai.md",
+   "path": "docs/content/en/docs/manual/config/providers/consciousness/xai.md",
    "kind": "doc",
    "lang": null,
    "lines": 35,

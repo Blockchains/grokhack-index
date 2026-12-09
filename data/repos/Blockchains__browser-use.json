@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-03T00:06:08Z",
  "description": "Agents that use the browser.",
  "commit": "7be96ed8bafa8dfe1eef228b59cf5c884b8b2431",
- "indexed_at": "2026-12-08T13:41:11Z",
+ "indexed_at": "2026-12-09T15:28:42Z",
  "status": "ok",
  "clone_kb": 16320,
- "seconds": 5.6,
+ "seconds": 9.9,
  "files_scanned": 502,
  "languages": {
   "Python": 410
@@ -49,14 +49,14 @@
  "env_vars": {},
  "features": {
   "anthropic_compatible": 2,
-  "openai_compatible": 2,
   "structured_output": 2,
+  "openai_compatible": 2,
   "mcp": 1,
+  "tool_calling": 1,
   "embeddings": 1,
   "image_generation": 1,
   "reasoning": 1,
-  "vision": 1,
-  "tool_calling": 1
+  "vision": 1
  },
  "sdk_exports": [],
  "packages": [],
@@ -106,6 +106,25 @@
    ]
   },
   {
+   "path": "browser_use/agent/service.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 4163,
+   "endpoints": [],
+   "models": [
+    "grok-2",
+    "grok-3",
+    "grok-4",
+    "grok-code"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "structured_output",
+    "tool_calling"
+   ]
+  },
+  {
    "path": "browser_use/llm/vercel/chat.py",
    "kind": "source",
    "lang": "Python",
@@ -139,25 +158,6 @@
     "reasoning",
     "structured_output",
     "vision"
-   ]
-  },
-  {
-   "path": "browser_use/agent/service.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 4163,
-   "endpoints": [],
-   "models": [
-    "grok-2",
-    "grok-3",
-    "grok-4",
-    "grok-code"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "structured_output",
-    "tool_calling"
    ]
   },
   {

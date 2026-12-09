@@ -8,10 +8,10 @@
  "pushed_at": "2026-09-24T14:32:35Z",
  "description": "Desktop Companion for Hermes Agent",
  "commit": "2ed89070bc6c9e8231a37bb55df8a7722a3776b8",
- "indexed_at": "2026-12-08T13:46:35Z",
+ "indexed_at": "2026-12-09T15:34:20Z",
  "status": "ok",
  "clone_kb": 52172,
- "seconds": 9.5,
+ "seconds": 8.3,
  "files_scanned": 914,
  "languages": {
   "TypeScript": 794,
@@ -39,24 +39,24 @@
  "features": {
   "anthropic_compatible": 4,
   "structured_output": 3,
-  "reasoning": 1,
   "mcp": 1,
+  "reasoning": 1,
   "voice_realtime": 1
  },
  "sdk_exports": [],
  "packages": [],
  "snippets": [
   {
-   "path": "src/main/config-health.ts",
-   "start": 593,
-   "end": 616,
-   "code": "  {\n    source: \"env\",\n    field: \"PERPLEXITY_API_KEY\",\n    label: \"PERPLEXITY_API_KEY (.env)\",\n  },\n  { source: \"env\", field: \"GOOGLE_API_KEY\", label: \"GOOGLE_API_KEY (.env)\" },\n  { source: \"env\", field: \"XAI_API_KEY\", label: \"XAI_API_KEY (.env)\" },\n  { source: \"env\", field: \"NOUS_API_KEY\", label: \"NOUS_API_KEY (.env)\" },\n  { source: \"env\", field: \"HF_TOKEN\", label: \"HF_TOKEN (.env)\" },\n  { source: \"env\", field: \"CUSTOM_API_KEY\", label: \"CUSTOM_API_KEY (.env)\" },\n  // config.yaml fields \u2014 the model-specific ones, including the\n  // `api_key` field that issue #384 was hitting.\n  {\n    source: \"config\",\n    field: \"model.provider\",\n    label: \"model.provider (config.yaml)\",\n  },\n  {\n    source: \"config\",\n    field: \"model.default\",\n    label: \"model.default (config.yaml)\",\n  },\n  {\n    source: \"config\","
-  },
-  {
    "path": "src/main/installer.ts",
    "start": 350,
    "end": 373,
    "code": "  openrouter: \"OPENROUTER_API_KEY\",\n  anthropic: \"ANTHROPIC_API_KEY\",\n  openai: \"OPENAI_API_KEY\",\n  \"ollama-cloud\": \"OLLAMA_API_KEY\",\n  aimlapi: \"AIMLAPI_API_KEY\",\n  google: \"GOOGLE_API_KEY\",\n  xai: \"XAI_API_KEY\",\n  groq: \"GROQ_API_KEY\",\n  deepseek: \"DEEPSEEK_API_KEY\",\n  together: \"TOGETHER_API_KEY\",\n  fireworks: \"FIREWORKS_API_KEY\",\n  cerebras: \"CEREBRAS_API_KEY\",\n  mistral: \"MISTRAL_API_KEY\",\n  perplexity: \"PERPLEXITY_API_KEY\",\n  huggingface: \"HF_TOKEN\",\n  hf: \"HF_TOKEN\",\n  // DashScope: `alibaba` is the canonical agent slug; the rest are the\n  // agent's own aliases for it (models.py PROVIDER_ALIASES) \u2014 including\n  // `qwen`, which every pre-#825 desktop config stored. Only `qwen-oauth`\n  // is the Qwen Portal OAuth provider.\n  alibaba: \"DASHSCOPE_API_KEY\",\n  dashscope: \"DASHSCOPE_API_KEY\",\n  qwen: \"DASHSCOPE_API_KEY\",\n  aliyun: \"DASHSCOPE_API_KEY\","
+  },
+  {
+   "path": "src/main/config-health.ts",
+   "start": 593,
+   "end": 616,
+   "code": "  {\n    source: \"env\",\n    field: \"PERPLEXITY_API_KEY\",\n    label: \"PERPLEXITY_API_KEY (.env)\",\n  },\n  { source: \"env\", field: \"GOOGLE_API_KEY\", label: \"GOOGLE_API_KEY (.env)\" },\n  { source: \"env\", field: \"XAI_API_KEY\", label: \"XAI_API_KEY (.env)\" },\n  { source: \"env\", field: \"NOUS_API_KEY\", label: \"NOUS_API_KEY (.env)\" },\n  { source: \"env\", field: \"HF_TOKEN\", label: \"HF_TOKEN (.env)\" },\n  { source: \"env\", field: \"CUSTOM_API_KEY\", label: \"CUSTOM_API_KEY (.env)\" },\n  // config.yaml fields \u2014 the model-specific ones, including the\n  // `api_key` field that issue #384 was hitting.\n  {\n    source: \"config\",\n    field: \"model.provider\",\n    label: \"model.provider (config.yaml)\",\n  },\n  {\n    source: \"config\",\n    field: \"model.default\",\n    label: \"model.default (config.yaml)\",\n  },\n  {\n    source: \"config\","
   },
   {
    "path": "src/renderer/src/constants.ts",
@@ -66,6 +66,32 @@
   }
  ],
  "files": [
+  {
+   "path": "tests/oauth-model-discovery.test.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 156,
+   "endpoints": [
+    "/v1/models"
+   ],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [],
+   "features": []
+  },
+  {
+   "path": "tests/office-env.test.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 285,
+   "endpoints": [],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [],
+   "features": []
+  },
   {
    "path": "tests/constants.test.ts",
    "kind": "test",
@@ -95,43 +121,33 @@
    ]
   },
   {
-   "path": "tests/oauth-model-discovery.test.ts",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 156,
-   "endpoints": [
-    "/v1/models"
-   ],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [],
-   "features": []
-  },
-  {
-   "path": "tests/office-env.test.ts",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 285,
-   "endpoints": [],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [],
-   "features": []
-  },
-  {
-   "path": "src/main/default-models.ts",
+   "path": "src/main/installer.ts",
    "kind": "source",
    "lang": "TypeScript",
-   "lines": 98,
+   "lines": 1583,
    "endpoints": [],
-   "models": [
-    "grok-4.3"
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
    ],
-   "env": [],
    "features": [
-    "anthropic_compatible"
+    "anthropic_compatible",
+    "mcp",
+    "structured_output"
+   ]
+  },
+  {
+   "path": "src/main/config-health.ts",
+   "kind": "source",
+   "lang": "TypeScript",
+   "lines": 1093,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "structured_output"
    ]
   },
   {
@@ -156,33 +172,17 @@
    ]
   },
   {
-   "path": "src/main/config-health.ts",
+   "path": "src/main/default-models.ts",
    "kind": "source",
    "lang": "TypeScript",
-   "lines": 1093,
+   "lines": 98,
    "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
+   "models": [
+    "grok-4.3"
    ],
+   "env": [],
    "features": [
-    "structured_output"
-   ]
-  },
-  {
-   "path": "src/main/installer.ts",
-   "kind": "source",
-   "lang": "TypeScript",
-   "lines": 1583,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "mcp",
-    "structured_output"
+    "anthropic_compatible"
    ]
   },
   {

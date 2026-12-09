@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-01T00:54:50Z",
  "description": "structured outputs for llms ",
  "commit": "e12f8b49203b0c1f253d27c1e709d0a09b9fc5a8",
- "indexed_at": "2026-12-08T13:40:31Z",
+ "indexed_at": "2026-12-09T15:28:09Z",
  "status": "ok",
  "clone_kb": 146996,
- "seconds": 4.6,
+ "seconds": 5.9,
  "files_scanned": 876,
  "languages": {
   "Python": 548,
@@ -19,10 +19,10 @@
  },
  "grok_files": 26,
  "grok_files_by_kind": {
-  "config": 2,
   "doc": 4,
-  "test": 12,
-  "source": 8
+  "config": 2,
+  "source": 8,
+  "test": 12
  },
  "hosts": {
   "api.x.ai": 1
@@ -63,6 +63,15 @@
    ]
   },
   {
+   "path": "instructor/v2/providers/xai/client.py",
+   "lang": "Python",
+   "names": [
+    "from_xai",
+    "from_xai",
+    "from_xai"
+   ]
+  },
+  {
    "path": "instructor/v2/providers/xai/handlers.py",
    "lang": "Python",
    "names": [
@@ -75,15 +84,6 @@
     "XAIParallelToolsHandler",
     "XAIJSONSchemaHandler",
     "XAIMDJSONHandler"
-   ]
-  },
-  {
-   "path": "instructor/v2/providers/xai/client.py",
-   "lang": "Python",
-   "names": [
-    "from_xai",
-    "from_xai",
-    "from_xai"
    ]
   }
  ],
@@ -109,16 +109,16 @@
    "code": "    mode: Mode | None,\n    api_key: str | None,\n    kwargs: dict[str, Any],\n    provider_info: dict[str, str],\n) -> InstructorType:\n    try:\n        from xai_sdk.sync.client import Client as SyncClient\n        from xai_sdk.aio.client import Client as AsyncClient\n        from instructor.v2.providers.xai.client import from_xai\n\n        if from_xai is None:\n            from instructor.v2.core.errors import ConfigurationError\n\n            raise ConfigurationError(\n                \"Failed to import xAI provider. \"\n                \"This may be due to a configuration error or missing dependencies.\"\n            )\n\n        client = (\n            AsyncClient(api_key=api_key)\n            if async_client\n            else SyncClient(api_key=api_key)\n        )\n        # Use Mode.TOOLS instead of Mode.XAI_TOOLS (v2 uses generic modes)"
   },
   {
-   "path": "instructor/v2/providers/xai/handlers.py",
-   "start": 23,
-   "end": 46,
-   "code": ")\nfrom typing import TYPE_CHECKING, Any, cast\n\nfrom pydantic import BaseModel\n\nif TYPE_CHECKING:\n    from xai_sdk import chat as xchat\nelse:\n    try:\n        from xai_sdk import chat as xchat\n    except ImportError:\n        xchat = None\n\nfrom instructor.v2.core.mode import Mode\nfrom instructor.v2.core.providers import Provider\nfrom instructor.v2.dsl.iterable import IterableBase\nfrom instructor.v2.dsl.parallel import (\n    ParallelBase,\n    ParallelModel,\n    get_types_array,\n    handle_parallel_model,\n)\nfrom instructor.v2.dsl.simple_type import AdapterBase\nfrom instructor.v2.core.json import ("
-  },
-  {
    "path": "instructor/v2/providers/xai/client.py",
    "start": 23,
    "end": 46,
    "code": "from instructor.v2.core.response_model import prepare_response_model\n\n# Ensure handlers are registered (decorators auto-register on import)\nfrom instructor.v2.providers.xai import handlers\n\nif TYPE_CHECKING:\n    from xai_sdk.sync.client import Client as SyncClient\n    from xai_sdk.aio.client import Client as AsyncClient\n    from xai_sdk import chat as xchat\nelse:\n    try:\n        from xai_sdk.sync.client import Client as SyncClient\n        from xai_sdk.aio.client import Client as AsyncClient\n        from xai_sdk import chat as xchat\n    except ImportError:\n        SyncClient = None\n        AsyncClient = None\n        xchat = None\n\n\ndef _get_model_schema(response_model: Any) -> dict[str, Any]:\n    \"\"\"Get JSON schema from a response model.\"\"\"\n    if hasattr(response_model, \"model_json_schema\") and callable(\n        response_model.model_json_schema"
+  },
+  {
+   "path": "instructor/v2/providers/xai/handlers.py",
+   "start": 23,
+   "end": 46,
+   "code": ")\nfrom typing import TYPE_CHECKING, Any, cast\n\nfrom pydantic import BaseModel\n\nif TYPE_CHECKING:\n    from xai_sdk import chat as xchat\nelse:\n    try:\n        from xai_sdk import chat as xchat\n    except ImportError:\n        xchat = None\n\nfrom instructor.v2.core.mode import Mode\nfrom instructor.v2.core.providers import Provider\nfrom instructor.v2.dsl.iterable import IterableBase\nfrom instructor.v2.dsl.parallel import (\n    ParallelBase,\n    ParallelModel,\n    get_types_array,\n    handle_parallel_model,\n)\nfrom instructor.v2.dsl.simple_type import AdapterBase\nfrom instructor.v2.core.json import ("
   },
   {
    "path": "instructor/v2/core/provider_specs.py",
@@ -128,19 +128,6 @@
   }
  ],
  "files": [
-  {
-   "path": "pyproject.toml",
-   "kind": "config",
-   "lang": null,
-   "lines": 125,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "structured_output"
-   ]
-  },
   {
    "path": "CHANGELOG.md",
    "kind": "doc",
@@ -156,177 +143,16 @@
    ]
   },
   {
-   "path": "tests/test_xai_optional_dependency.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 42,
-   "endpoints": [],
-   "models": [
-    "grok-3-mini"
-   ],
-   "env": [],
-   "features": [
-    "reasoning"
-   ]
-  },
-  {
-   "path": "tests/test_utils.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 492,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "VERTEXAI"
-   ],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "tests/v2/test_legacy_provider_compat.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 60,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "tests/v2/test_security_regressions.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 484,
-   "endpoints": [],
-   "models": [
-    "grok-3"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "streaming",
-    "structured_output"
-   ]
-  },
-  {
-   "path": "tests/v2/test_xai_client.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 219,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "tool_calling"
-   ]
-  },
-  {
-   "path": "tests/v2/conftest.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 96,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "VERTEXAI",
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "tests/v2/test_request_local_streaming.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 395,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "grpc",
-    "streaming",
-    "tool_calling"
-   ]
-  },
-  {
-   "path": "tests/llm/shared_config.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 187,
-   "endpoints": [],
-   "models": [
-    "grok-3-mini"
-   ],
-   "env": [
-    "XAI_API_KEY",
-    "XAI_TOOLS"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "reasoning"
-   ]
-  },
-  {
-   "path": "tests/llm/test_current_doc_models.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 56,
-   "endpoints": [],
-   "models": [
-    "grok-4.20-reasoning"
-   ],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "reasoning"
-   ]
-  },
-  {
-   "path": "tests/llm/test_core_providers/README.md",
-   "kind": "test",
+   "path": "pyproject.toml",
+   "kind": "config",
    "lang": null,
-   "lines": 179,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "tests/providers/test_auto_client.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 676,
+   "lines": 125,
    "endpoints": [],
    "models": [],
    "env": [],
    "features": [
     "anthropic_compatible",
-    "openai_compatible"
-   ]
-  },
-  {
-   "path": "tests/typing/test_public_surface.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 268,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "openai_compatible",
-    "tool_calling"
+    "structured_output"
    ]
   },
   {
@@ -386,20 +212,6 @@
    "features": []
   },
   {
-   "path": "instructor/v2/providers/xai/handlers.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 740,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "streaming",
-    "structured_output",
-    "tool_calling"
-   ]
-  },
-  {
    "path": "instructor/v2/providers/xai/client.py",
    "kind": "source",
    "lang": "Python",
@@ -412,6 +224,20 @@
    ],
    "features": [
     "grpc",
+    "streaming",
+    "structured_output",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "instructor/v2/providers/xai/handlers.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 740,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
     "streaming",
     "structured_output",
     "tool_calling"
@@ -450,10 +276,149 @@
    "features": []
   },
   {
-   "path": "docs/integrations/xai.md",
-   "kind": "doc",
+   "path": ".github/workflows/test.yml",
+   "kind": "config",
    "lang": null,
-   "lines": 231,
+   "lines": 498,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "tests/test_utils.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 492,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "VERTEXAI"
+   ],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "tests/test_xai_optional_dependency.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 42,
+   "endpoints": [],
+   "models": [
+    "grok-3-mini"
+   ],
+   "env": [],
+   "features": [
+    "reasoning"
+   ]
+  },
+  {
+   "path": "tests/v2/test_security_regressions.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 484,
+   "endpoints": [],
+   "models": [
+    "grok-3"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "streaming",
+    "structured_output"
+   ]
+  },
+  {
+   "path": "tests/v2/test_request_local_streaming.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 395,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "grpc",
+    "streaming",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "tests/v2/conftest.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 96,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "VERTEXAI",
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "tests/v2/test_legacy_provider_compat.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 60,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "tests/v2/test_xai_client.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 219,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "tests/providers/test_auto_client.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 676,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "openai_compatible"
+   ]
+  },
+  {
+   "path": "tests/typing/test_public_surface.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 268,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "openai_compatible",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "tests/llm/test_current_doc_models.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 56,
    "endpoints": [],
    "models": [
     "grok-4.20-reasoning"
@@ -462,8 +427,40 @@
     "XAI_API_KEY"
    ],
    "features": [
-    "reasoning",
-    "structured_output"
+    "anthropic_compatible",
+    "reasoning"
+   ]
+  },
+  {
+   "path": "tests/llm/shared_config.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 187,
+   "endpoints": [],
+   "models": [
+    "grok-3-mini"
+   ],
+   "env": [
+    "XAI_API_KEY",
+    "XAI_TOOLS"
+   ],
+   "features": [
+    "anthropic_compatible",
+    "reasoning"
+   ]
+  },
+  {
+   "path": "tests/llm/test_core_providers/README.md",
+   "kind": "test",
+   "lang": null,
+   "lines": 179,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible"
    ]
   },
   {
@@ -483,6 +480,23 @@
    ]
   },
   {
+   "path": "docs/integrations/xai.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 231,
+   "endpoints": [],
+   "models": [
+    "grok-4.20-reasoning"
+   ],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "reasoning",
+    "structured_output"
+   ]
+  },
+  {
    "path": "docs/concepts/from_provider.md",
    "kind": "doc",
    "lang": null,
@@ -495,20 +509,6 @@
    "features": [
     "anthropic_compatible",
     "openai_compatible"
-   ]
-  },
-  {
-   "path": ".github/workflows/test.yml",
-   "kind": "config",
-   "lang": null,
-   "lines": 498,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible"
    ]
   }
  ]

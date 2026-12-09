@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-03T16:28:55Z",
  "description": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio.",
  "commit": "9327439db69021ab4b0e2776729bf3b58fdb5a87",
- "indexed_at": "2026-12-08T13:47:25Z",
+ "indexed_at": "2026-12-09T15:35:18Z",
  "status": "ok",
  "clone_kb": 166212,
- "seconds": 6.9,
+ "seconds": 11.3,
  "files_scanned": 1887,
  "languages": {
   "Python": 539,
@@ -28,14 +28,14 @@
   "api.x.ai": 3
  },
  "endpoints": {
-  "/v1/images/edits": 1,
-  "/v1/images/generations": 1,
   "/v1/videos": 1,
-  "/v1/videos/generations": 1
+  "/v1/videos/generations": 1,
+  "/v1/images/edits": 1,
+  "/v1/images/generations": 1
  },
  "models": {
-  "grok-imagine-image": 3,
-  "grok-imagine-video": 3
+  "grok-imagine-video": 3,
+  "grok-imagine-image": 3
  },
  "env_vars": {
   "XAI_API_KEY": 8
@@ -46,33 +46,33 @@
  },
  "sdk_exports": [
   {
-   "path": "tools/graphics/grok_image.py",
-   "lang": "Python",
-   "names": [
-    "GrokImage"
-   ]
-  },
-  {
    "path": "tools/video/grok_video.py",
    "lang": "Python",
    "names": [
     "GrokVideo"
+   ]
+  },
+  {
+   "path": "tools/graphics/grok_image.py",
+   "lang": "Python",
+   "names": [
+    "GrokImage"
    ]
   }
  ],
  "packages": [],
  "snippets": [
   {
-   "path": "tools/graphics/grok_image.py",
-   "start": 53,
-   "end": 76,
-   "code": "    execution_mode = ExecutionMode.SYNC\n    determinism = Determinism.STOCHASTIC\n    runtime = ToolRuntime.API\n\n    dependencies = []\n    install_instructions = (\n        \"Set XAI_API_KEY to your xAI API key.\\n\"\n        \"  Get one from the xAI developer console\"\n    )\n    agent_skills = [\"grok-media\"]\n\n    capabilities = [\n        \"generate_image\",\n        \"edit_image\",\n        \"text_to_image\",\n        \"image_to_image\",\n        \"style_transfer\",\n    ]\n    supports = {\n        \"image_edit\": True,\n        \"multiple_outputs\": True,\n        \"aspect_ratio\": True,\n        \"resolution\": True,\n        \"reference_image\": True,"
-  },
-  {
    "path": "tools/video/grok_video.py",
    "start": 56,
    "end": 79,
    "code": "    execution_mode = ExecutionMode.SYNC\n    determinism = Determinism.STOCHASTIC\n    runtime = ToolRuntime.API\n\n    dependencies = []\n    install_instructions = (\n        \"Set XAI_API_KEY to your xAI API key.\\n\"\n        \"  Get one from the xAI developer console\"\n    )\n    agent_skills = [\"grok-media\", \"ai-video-gen\"]\n\n    capabilities = [\"text_to_video\", \"image_to_video\", \"reference_to_video\"]\n    supports = {\n        \"text_to_video\": True,\n        \"image_to_video\": True,\n        \"reference_to_video\": True,\n        \"reference_image\": True,\n        \"multiple_reference_images\": True,\n        \"native_audio\": True,\n        \"lip_sync\": True,\n        \"cinematic_quality\": True,\n    }\n    best_for = [\n        \"cinematic clips with native synchronized audio (dialogue, SFX, music)\","
+  },
+  {
+   "path": "tools/graphics/grok_image.py",
+   "start": 53,
+   "end": 76,
+   "code": "    execution_mode = ExecutionMode.SYNC\n    determinism = Determinism.STOCHASTIC\n    runtime = ToolRuntime.API\n\n    dependencies = []\n    install_instructions = (\n        \"Set XAI_API_KEY to your xAI API key.\\n\"\n        \"  Get one from the xAI developer console\"\n    )\n    agent_skills = [\"grok-media\"]\n\n    capabilities = [\n        \"generate_image\",\n        \"edit_image\",\n        \"text_to_image\",\n        \"image_to_image\",\n        \"style_transfer\",\n    ]\n    supports = {\n        \"image_edit\": True,\n        \"multiple_outputs\": True,\n        \"aspect_ratio\": True,\n        \"resolution\": True,\n        \"reference_image\": True,"
   }
  ],
  "files": [
@@ -119,26 +119,6 @@
    ]
   },
   {
-   "path": "tools/graphics/grok_image.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 296,
-   "endpoints": [
-    "/v1/images/edits",
-    "/v1/images/generations"
-   ],
-   "models": [
-    "grok-imagine-image"
-   ],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "image_generation",
-    "vision"
-   ]
-  },
-  {
    "path": "tools/video/grok_video.py",
    "kind": "source",
    "lang": "Python",
@@ -149,6 +129,26 @@
    ],
    "models": [
     "grok-imagine-video"
+   ],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "image_generation",
+    "vision"
+   ]
+  },
+  {
+   "path": "tools/graphics/grok_image.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 296,
+   "endpoints": [
+    "/v1/images/edits",
+    "/v1/images/generations"
+   ],
+   "models": [
+    "grok-imagine-image"
    ],
    "env": [
     "XAI_API_KEY"

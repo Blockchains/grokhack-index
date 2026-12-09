@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-03T21:30:10Z",
  "description": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
  "commit": "8b22d43d01d9ddda5d686d093d5385884622f3de",
- "indexed_at": "2026-12-08T13:41:14Z",
+ "indexed_at": "2026-12-09T15:28:40Z",
  "status": "ok",
  "clone_kb": 9004,
- "seconds": 2.6,
+ "seconds": 3.8,
  "files_scanned": 191,
  "languages": {
   "Python": 177
@@ -99,6 +99,20 @@
    ]
   },
   {
+   "path": "tradingagents/llm_clients/api_key_env.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 53,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
    "path": "tradingagents/llm_clients/model_catalog.py",
    "kind": "source",
    "lang": "Python",
@@ -119,20 +133,6 @@
    ]
   },
   {
-   "path": "tradingagents/llm_clients/api_key_env.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 53,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
    "path": "tradingagents/llm_clients/openai_client.py",
    "kind": "source",
    "lang": "Python",
@@ -147,6 +147,60 @@
     "reasoning",
     "structured_output",
     "tool_calling"
+   ]
+  },
+  {
+   "path": "tests/test_api_key_env.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 190,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "tests/test_ollama_base_url.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 174,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "structured_output",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "tests/test_provider_registry.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 60,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "tests/test_model_validation.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 100,
+   "endpoints": [],
+   "models": [
+    "grok-4.20-0309-reasoning"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "reasoning"
    ]
   },
   {
@@ -166,19 +220,6 @@
    ]
   },
   {
-   "path": "tests/test_ollama_base_url.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 174,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "structured_output",
-    "tool_calling"
-   ]
-  },
-  {
    "path": "tests/conftest.py",
    "kind": "test",
    "lang": "Python",
@@ -189,47 +230,6 @@
     "XAI_API_KEY"
    ],
    "features": []
-  },
-  {
-   "path": "tests/test_model_validation.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 100,
-   "endpoints": [],
-   "models": [
-    "grok-4.20-0309-reasoning"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "reasoning"
-   ]
-  },
-  {
-   "path": "tests/test_provider_registry.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 60,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "tests/test_api_key_env.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 190,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible"
-   ]
   },
   {
    "path": "cli/prompts.py",

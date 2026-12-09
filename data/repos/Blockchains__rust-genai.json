@@ -8,10 +8,10 @@
  "pushed_at": "2026-09-27T23:15:43Z",
  "description": "Rust multiprovider generative AI client (Ollama, OpenAi, Anthropic, Gemini, DeepSeek, ZAI, OpenRouter, FireworksAI, xAI/Grok, Groq,, ...)",
  "commit": "f928db37c365aa753f68b3267bc174dec78261e6",
- "indexed_at": "2026-12-08T13:40:53Z",
+ "indexed_at": "2026-12-09T15:28:15Z",
  "status": "ok",
  "clone_kb": 3952,
- "seconds": 4.6,
+ "seconds": 2.0,
  "files_scanned": 304,
  "languages": {
   "Rust": 235
@@ -124,21 +124,6 @@
    ]
   },
   {
-   "path": "src/adapter/adapters/github_copilot/adapter_impl.rs",
-   "kind": "source",
-   "lang": "Rust",
-   "lines": 189,
-   "endpoints": [],
-   "models": [
-    "grok-3-mini"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "reasoning"
-   ]
-  },
-  {
    "path": "src/adapter/adapters/openai/adapter_shared.rs",
    "kind": "source",
    "lang": "Rust",
@@ -158,10 +143,10 @@
    ]
   },
   {
-   "path": "examples/c99-github-copilot.rs",
-   "kind": "example",
+   "path": "src/adapter/adapters/github_copilot/adapter_impl.rs",
+   "kind": "source",
    "lang": "Rust",
-   "lines": 42,
+   "lines": 189,
    "endpoints": [],
    "models": [
     "grok-3-mini"
@@ -186,6 +171,21 @@
     "MODEL_XAI",
     "XAI_API_KEY"
    ],
+   "features": [
+    "anthropic_compatible",
+    "reasoning"
+   ]
+  },
+  {
+   "path": "examples/c99-github-copilot.rs",
+   "kind": "example",
+   "lang": "Rust",
+   "lines": 42,
+   "endpoints": [],
+   "models": [
+    "grok-3-mini"
+   ],
+   "env": [],
    "features": [
     "anthropic_compatible",
     "reasoning"

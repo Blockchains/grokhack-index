@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T13:35:33Z",
  "description": "DeepTutor: Lifelong Personalized Tutoring. https://deeptutor.info/.",
  "commit": "f07029cfcf2c8dfccdb671cdfc343db8334f5741",
- "indexed_at": "2026-12-08T13:47:46Z",
+ "indexed_at": "2026-12-09T15:35:35Z",
  "status": "ok",
  "clone_kb": 101648,
- "seconds": 23.4,
+ "seconds": 22.4,
  "files_scanned": 3423,
  "languages": {
   "Python": 1817,
@@ -20,17 +20,17 @@
  },
  "grok_files": 3,
  "grok_files_by_kind": {
-  "test": 2,
-  "source": 1
+  "source": 1,
+  "test": 2
  },
  "hosts": {
   "api.x.ai": 1
  },
  "endpoints": {},
  "models": {
+  "grok-3": 1,
   "grok-4": 1,
-  "grok-4.6": 1,
-  "grok-3": 1
+  "grok-4.6": 1
  },
  "env_vars": {},
  "features": {
@@ -41,18 +41,17 @@
  "snippets": [],
  "files": [
   {
-   "path": "web/tests/provider-registry-workflow.spec.tsx",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 465,
+   "path": "deeptutor/services/llm/context_window.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 213,
    "endpoints": [],
-   "models": [],
+   "models": [
+    "grok-3"
+   ],
    "env": [],
    "features": [
-    "embeddings",
-    "openai_compatible",
-    "structured_output",
-    "voice_realtime"
+    "embeddings"
    ]
   },
   {
@@ -69,17 +68,18 @@
    "features": []
   },
   {
-   "path": "deeptutor/services/llm/context_window.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 213,
+   "path": "web/tests/provider-registry-workflow.spec.tsx",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 465,
    "endpoints": [],
-   "models": [
-    "grok-3"
-   ],
+   "models": [],
    "env": [],
    "features": [
-    "embeddings"
+    "embeddings",
+    "openai_compatible",
+    "structured_output",
+    "voice_realtime"
    ]
   }
  ]

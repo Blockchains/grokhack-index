@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T03:02:02Z",
  "description": null,
  "commit": "c54597913f9c73dd0b2eda883daf7d6f725f3339",
- "indexed_at": "2026-12-08T13:47:39Z",
+ "indexed_at": "2026-12-09T15:35:30Z",
  "status": "ok",
  "clone_kb": 17808,
- "seconds": 7.8,
+ "seconds": 9.3,
  "files_scanned": 810,
  "languages": {
   "Python": 431,
@@ -21,8 +21,8 @@
  },
  "grok_files": 4,
  "grok_files_by_kind": {
-  "source": 3,
-  "test": 1
+  "test": 1,
+  "source": 3
  },
  "hosts": {
   "api.x.ai": 2
@@ -59,6 +59,25 @@
  ],
  "files": [
   {
+   "path": "tests/test_providers.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 624,
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/responses"
+   ],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [],
+   "features": [
+    "reasoning",
+    "streaming",
+    "tool_calling"
+   ]
+  },
+  {
    "path": "coworker/server/manager.py",
    "kind": "source",
    "lang": "Python",
@@ -79,25 +98,6 @@
    ]
   },
   {
-   "path": "coworker/providers/registry.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 1022,
-   "endpoints": [
-    "/v1/models"
-   ],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "openai_compatible"
-   ]
-  },
-  {
    "path": "coworker/providers/matrix.py",
    "kind": "source",
    "lang": "Python",
@@ -115,22 +115,22 @@
    ]
   },
   {
-   "path": "tests/test_providers.py",
-   "kind": "test",
+   "path": "coworker/providers/registry.py",
+   "kind": "source",
    "lang": "Python",
-   "lines": 624,
+   "lines": 1022,
    "endpoints": [
-    "/v1/chat/completions",
-    "/v1/responses"
+    "/v1/models"
    ],
    "models": [
     "grok-4.3"
    ],
-   "env": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
    "features": [
-    "reasoning",
-    "streaming",
-    "tool_calling"
+    "anthropic_compatible",
+    "openai_compatible"
    ]
   }
  ]
