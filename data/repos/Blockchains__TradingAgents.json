@@ -8,18 +8,18 @@
  "pushed_at": "2026-10-03T21:30:10Z",
  "description": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
  "commit": "8b22d43d01d9ddda5d686d093d5385884622f3de",
- "indexed_at": "2026-12-09T15:28:40Z",
+ "indexed_at": "2026-12-10T17:16:20Z",
  "status": "ok",
  "clone_kb": 9004,
- "seconds": 3.8,
+ "seconds": 2.0,
  "files_scanned": 191,
  "languages": {
   "Python": 177
  },
  "grok_files": 12,
  "grok_files_by_kind": {
-  "config": 1,
   "doc": 1,
+  "config": 1,
   "source": 4,
   "test": 6
  },
@@ -53,16 +53,16 @@
  "packages": [],
  "snippets": [
   {
-   "path": "tradingagents/llm_clients/api_key_env.py",
-   "start": 15,
-   "end": 38,
-   "code": "    \"openai\":     \"OPENAI_API_KEY\",\n    \"anthropic\":  \"ANTHROPIC_API_KEY\",\n    \"google\":     \"GOOGLE_API_KEY\",\n    \"azure\":      \"AZURE_OPENAI_API_KEY\",\n    # Bedrock authenticates via the AWS credential chain, not a single key env.\n    \"bedrock\":    None,\n    \"xai\":        \"XAI_API_KEY\",\n    \"deepseek\":   \"DEEPSEEK_API_KEY\",\n    # Dual-region providers each carry their own account; keys are not\n    # interchangeable between the international and China endpoints.\n    \"qwen\":       \"DASHSCOPE_API_KEY\",\n    \"qwen-cn\":    \"DASHSCOPE_CN_API_KEY\",\n    \"glm\":        \"ZHIPU_API_KEY\",\n    \"glm-cn\":     \"ZHIPU_CN_API_KEY\",\n    \"minimax\":    \"MINIMAX_API_KEY\",\n    \"minimax-cn\": \"MINIMAX_CN_API_KEY\",\n    \"openrouter\": \"OPENROUTER_API_KEY\",\n    # Additional hosted OpenAI-compatible providers (model is user-specified).\n    # kimi -> Moonshot AI; nvidia -> NVIDIA NIM.\n    \"mistral\":    \"MISTRAL_API_KEY\",\n    \"kimi\":       \"MOONSHOT_API_KEY\",\n    \"groq\":       \"GROQ_API_KEY\",\n    \"nvidia\":     \"NVIDIA_API_KEY\",\n    # Local runtimes do not authenticate."
-  },
-  {
    "path": "tradingagents/llm_clients/openai_client.py",
    "start": 208,
    "end": 231,
    "code": "\n# Single source of truth for the OpenAI-compatible provider family. Dual-region\n# providers (qwen/glm/minimax) keep separate endpoints because international and\n# China accounts cannot share credentials (#758).\nOPENAI_COMPATIBLE_PROVIDERS: dict[str, ProviderSpec] = {\n    \"openai\":     ProviderSpec(use_responses_api=True),\n    \"xai\":        ProviderSpec(base_url=\"https://api.x.ai/v1\"),\n    \"deepseek\":   ProviderSpec(base_url=\"https://api.deepseek.com\", chat_class=DeepSeekChatOpenAI),\n    \"qwen\":       ProviderSpec(base_url=\"https://dashscope-intl.aliyuncs.com/compatible-mode/v1\"),\n    \"qwen-cn\":    ProviderSpec(base_url=\"https://dashscope.aliyuncs.com/compatible-mode/v1\"),\n    \"glm\":        ProviderSpec(base_url=\"https://api.z.ai/api/paas/v4/\"),\n    \"glm-cn\":     ProviderSpec(base_url=\"https://open.bigmodel.cn/api/paas/v4/\"),\n    \"minimax\":    ProviderSpec(base_url=\"https://api.minimax.io/v1\", chat_class=MinimaxChatOpenAI),\n    \"minimax-cn\": ProviderSpec(base_url=\"https://api.minimaxi.com/v1\", chat_class=MinimaxChatOpenAI),\n    \"openrouter\": ProviderSpec(base_url=\"https://openrouter.ai/api/v1\"),\n    \"mistral\":    ProviderSpec(base_url=\"https://api.mistral.ai/v1\"),\n    \"kimi\":       ProviderSpec(base_url=\"https://api.moonshot.ai/v1\"),\n    \"groq\":       ProviderSpec(base_url=\"https://api.groq.com/openai/v1\"),\n    \"nvidia\":     ProviderSpec(base_url=\"https://integrate.api.nvidia.com/v1\"),\n    \"ollama\":     ProviderSpec(base_url=\"http://localhost:11434/v1\", base_url_env=\"OLLAMA_BASE_URL\",\n                               key_optional=True, placeholder_key=\"ollama\",\n                               chat_class=LocalCompatibleChatOpenAI),\n    # Generic endpoint: user supplies base_url; key optional (keyless local).\n    \"openai_compatible\": ProviderSpec("
+  },
+  {
+   "path": "tradingagents/llm_clients/api_key_env.py",
+   "start": 15,
+   "end": 38,
+   "code": "    \"openai\":     \"OPENAI_API_KEY\",\n    \"anthropic\":  \"ANTHROPIC_API_KEY\",\n    \"google\":     \"GOOGLE_API_KEY\",\n    \"azure\":      \"AZURE_OPENAI_API_KEY\",\n    # Bedrock authenticates via the AWS credential chain, not a single key env.\n    \"bedrock\":    None,\n    \"xai\":        \"XAI_API_KEY\",\n    \"deepseek\":   \"DEEPSEEK_API_KEY\",\n    # Dual-region providers each carry their own account; keys are not\n    # interchangeable between the international and China endpoints.\n    \"qwen\":       \"DASHSCOPE_API_KEY\",\n    \"qwen-cn\":    \"DASHSCOPE_CN_API_KEY\",\n    \"glm\":        \"ZHIPU_API_KEY\",\n    \"glm-cn\":     \"ZHIPU_CN_API_KEY\",\n    \"minimax\":    \"MINIMAX_API_KEY\",\n    \"minimax-cn\": \"MINIMAX_CN_API_KEY\",\n    \"openrouter\": \"OPENROUTER_API_KEY\",\n    # Additional hosted OpenAI-compatible providers (model is user-specified).\n    # kimi -> Moonshot AI; nvidia -> NVIDIA NIM.\n    \"mistral\":    \"MISTRAL_API_KEY\",\n    \"kimi\":       \"MOONSHOT_API_KEY\",\n    \"groq\":       \"GROQ_API_KEY\",\n    \"nvidia\":     \"NVIDIA_API_KEY\",\n    # Local runtimes do not authenticate."
   },
   {
    "path": "cli/prompts.py",
@@ -72,18 +72,6 @@
   }
  ],
  "files": [
-  {
-   "path": ".env.example",
-   "kind": "config",
-   "lang": null,
-   "lines": 72,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": []
-  },
   {
    "path": "README.md",
    "kind": "doc",
@@ -99,18 +87,16 @@
    ]
   },
   {
-   "path": "tradingagents/llm_clients/api_key_env.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 53,
+   "path": ".env.example",
+   "kind": "config",
+   "lang": null,
+   "lines": 72,
    "endpoints": [],
    "models": [],
    "env": [
     "XAI_API_KEY"
    ],
-   "features": [
-    "anthropic_compatible"
-   ]
+   "features": []
   },
   {
    "path": "tradingagents/llm_clients/model_catalog.py",
@@ -150,10 +136,10 @@
    ]
   },
   {
-   "path": "tests/test_api_key_env.py",
-   "kind": "test",
+   "path": "tradingagents/llm_clients/api_key_env.py",
+   "kind": "source",
    "lang": "Python",
-   "lines": 190,
+   "lines": 53,
    "endpoints": [],
    "models": [],
    "env": [
@@ -161,46 +147,6 @@
    ],
    "features": [
     "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "tests/test_ollama_base_url.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 174,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "structured_output",
-    "tool_calling"
-   ]
-  },
-  {
-   "path": "tests/test_provider_registry.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 60,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "tests/test_model_validation.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 100,
-   "endpoints": [],
-   "models": [
-    "grok-4.20-0309-reasoning"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "reasoning"
    ]
   },
   {
@@ -230,6 +176,60 @@
     "XAI_API_KEY"
    ],
    "features": []
+  },
+  {
+   "path": "tests/test_model_validation.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 100,
+   "endpoints": [],
+   "models": [
+    "grok-4.20-0309-reasoning"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "reasoning"
+   ]
+  },
+  {
+   "path": "tests/test_api_key_env.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 190,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "tests/test_provider_registry.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 60,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "tests/test_ollama_base_url.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 174,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "structured_output",
+    "tool_calling"
+   ]
   },
   {
    "path": "cli/prompts.py",

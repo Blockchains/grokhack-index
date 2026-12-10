@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T15:56:51Z",
  "description": "An open-source AI coding agent that lives in your terminal.",
  "commit": "17c182eda0226844d7af533a52dd3ed8b956ee7b",
- "indexed_at": "2026-12-09T15:33:55Z",
+ "indexed_at": "2026-12-10T17:19:47Z",
  "status": "ok",
  "clone_kb": 319860,
- "seconds": 88.6,
+ "seconds": 59.7,
  "files_scanned": 10038,
  "languages": {
   "TypeScript": 6630,
@@ -26,8 +26,8 @@
  "grok_files": 8,
  "grok_files_by_kind": {
   "config": 2,
-  "source": 2,
-  "test": 4
+  "test": 4,
+  "source": 2
  },
  "hosts": {
   "api.x.ai": 4
@@ -67,18 +67,6 @@
  ],
  "files": [
   {
-   "path": ".github/workflows/ci.yml",
-   "kind": "config",
-   "lang": null,
-   "lines": 2450,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": []
-  },
-  {
    "path": "packages/core/src/models/generated/model-registry.json",
    "kind": "config",
    "lang": null,
@@ -99,10 +87,10 @@
    ]
   },
   {
-   "path": "packages/core/src/telemetry/gen-ai-provider.ts",
-   "kind": "source",
+   "path": "packages/core/src/telemetry/gen-ai-provider.test.ts",
+   "kind": "test",
    "lang": "TypeScript",
-   "lines": 188,
+   "lines": 213,
    "endpoints": [],
    "models": [],
    "env": [
@@ -113,10 +101,10 @@
    ]
   },
   {
-   "path": "packages/core/src/telemetry/gen-ai-provider.test.ts",
-   "kind": "test",
+   "path": "packages/core/src/telemetry/gen-ai-provider.ts",
+   "kind": "source",
    "lang": "TypeScript",
-   "lines": 213,
+   "lines": 188,
    "endpoints": [],
    "models": [],
    "env": [
@@ -198,6 +186,18 @@
     "mcp",
     "structured_output"
    ]
+  },
+  {
+   "path": ".github/workflows/ci.yml",
+   "kind": "config",
+   "lang": null,
+   "lines": 2450,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": []
   }
  ]
 }

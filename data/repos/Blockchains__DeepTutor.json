@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T13:35:33Z",
  "description": "DeepTutor: Lifelong Personalized Tutoring. https://deeptutor.info/.",
  "commit": "f07029cfcf2c8dfccdb671cdfc343db8334f5741",
- "indexed_at": "2026-12-09T15:35:35Z",
+ "indexed_at": "2026-12-10T17:21:01Z",
  "status": "ok",
  "clone_kb": 101648,
- "seconds": 22.4,
+ "seconds": 17.8,
  "files_scanned": 3423,
  "languages": {
   "Python": 1817,
@@ -20,17 +20,17 @@
  },
  "grok_files": 3,
  "grok_files_by_kind": {
-  "source": 1,
-  "test": 2
+  "test": 2,
+  "source": 1
  },
  "hosts": {
   "api.x.ai": 1
  },
  "endpoints": {},
  "models": {
-  "grok-3": 1,
   "grok-4": 1,
-  "grok-4.6": 1
+  "grok-4.6": 1,
+  "grok-3": 1
  },
  "env_vars": {},
  "features": {
@@ -40,6 +40,19 @@
  "packages": [],
  "snippets": [],
  "files": [
+  {
+   "path": "tests/services/llm/test_context_window.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 34,
+   "endpoints": [],
+   "models": [
+    "grok-4",
+    "grok-4.6"
+   ],
+   "env": [],
+   "features": []
+  },
   {
    "path": "deeptutor/services/llm/context_window.py",
    "kind": "source",
@@ -53,19 +66,6 @@
    "features": [
     "embeddings"
    ]
-  },
-  {
-   "path": "tests/services/llm/test_context_window.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 34,
-   "endpoints": [],
-   "models": [
-    "grok-4",
-    "grok-4.6"
-   ],
-   "env": [],
-   "features": []
   },
   {
    "path": "web/tests/provider-registry-workflow.spec.tsx",

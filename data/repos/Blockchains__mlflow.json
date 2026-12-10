@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T15:40:58Z",
  "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
  "commit": "9340ef7cf347b2bd2b4bcf8bd95735b2596e1156",
- "indexed_at": "2026-12-09T15:35:07Z",
+ "indexed_at": "2026-12-10T17:20:45Z",
  "status": "ok",
  "clone_kb": 713000,
- "seconds": 42.8,
+ "seconds": 29.4,
  "files_scanned": 6766,
  "languages": {
   "TypeScript": 2921,
@@ -22,38 +22,38 @@
  },
  "grok_files": 21,
  "grok_files_by_kind": {
+  "test": 3,
   "source": 3,
   "config": 12,
-  "test": 3,
   "doc": 3
  },
  "hosts": {
   "api.x.ai": 4
  },
  "endpoints": {
-  "/v1/completions": 2,
   "/v1/chat/completions": 2,
+  "/v1/completions": 2,
   "/v1/messages": 2
  },
  "models": {
   "grok-4.6": 8,
   "grok-4": 7,
   "grok-4.3": 6,
-  "grok-4.7": 5,
   "grok-3": 5,
-  "grok-4.20-multi-agent": 4,
+  "grok-4.7": 5,
   "grok-3-mini": 4,
-  "grok-4.20": 3,
-  "grok-4.5": 3,
-  "grok-4.20-non-reasoning": 3,
-  "grok-4.20-reasoning": 3,
+  "grok-4.20-multi-agent": 4,
   "grok-4-1-fast-non-reasoning": 3,
   "grok-code-fast-1": 3,
   "grok-3-mini-fast": 3,
+  "grok-4.20": 3,
+  "grok-4.20-non-reasoning": 3,
+  "grok-4.20-reasoning": 3,
+  "grok-4.5": 3,
   "grok-4.1-fast-reasoning": 2,
+  "grok-4-1-fast-reasoning": 2,
   "grok-4-20-non-reasoning": 2,
   "grok-4-20-reasoning": 2,
-  "grok-4-1-fast-reasoning": 2,
   "grok-4-fast-non-reasoning": 2,
   "grok-4-fast-reasoning": 2,
   "grok-2": 2,
@@ -61,10 +61,6 @@
   "grok-3-fast": 2,
   "grok-2-latest": 2,
   "grok-4.20-0309-reasoning": 2,
-  "grok-4-6": 1,
-  "grok-4.1-fast-non-reasoning": 1,
-  "grok-4-fast": 1,
-  "grok-4.1-fast": 1,
   "grok-2-1212": 1,
   "grok-2-vision-1212": 1,
   "grok-2-vision-latest": 1,
@@ -95,7 +91,11 @@
   "grok-4.20-experimental-beta-0304": 1,
   "grok-4.20-experimental-beta-0304-non-reasoning": 1,
   "grok-4.20-experimental-beta-0304-reasoning": 1,
-  "grok-4.20-experimental-beta-latest": 1
+  "grok-4.20-experimental-beta-latest": 1,
+  "grok-4.20-experimental-beta-non-reasoning-latest": 1,
+  "grok-4.20-experimental-beta-reasoning-latest": 1,
+  "grok-4.20-multi-agent-0309": 1,
+  "grok-4.20-multi-agent-beta-0309": 1
  },
  "env_vars": {
   "XAI_API_KEY": 4
@@ -137,6 +137,57 @@
   }
  ],
  "files": [
+  {
+   "path": "tests/metrics/genai/test_model_utils.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 841,
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/completions",
+    "/v1/messages"
+   ],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible",
+    "structured_output"
+   ]
+  },
+  {
+   "path": "tests/gateway/providers/test_xai.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 77,
+   "endpoints": [],
+   "models": [
+    "grok-3"
+   ],
+   "env": [],
+   "features": []
+  },
+  {
+   "path": "tests/gateway/providers/test_vertex_ai.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 1148,
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/messages"
+   ],
+   "models": [
+    "grok-4.1-fast-reasoning"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "reasoning",
+    "streaming",
+    "tool_calling"
+   ]
+  },
   {
    "path": "mlflow/metrics/genai/model_utils.py",
    "kind": "source",
@@ -181,82 +232,6 @@
    ]
   },
   {
-   "path": "mlflow/utils/model_catalog/databricks.json",
-   "kind": "config",
-   "lang": null,
-   "lines": 1623,
-   "endpoints": [],
-   "models": [
-    "grok-4-6"
-   ],
-   "env": [],
-   "features": [
-    "embeddings",
-    "tool_calling"
-   ]
-  },
-  {
-   "path": "mlflow/utils/model_catalog/openrouter.json",
-   "kind": "config",
-   "lang": null,
-   "lines": 11441,
-   "endpoints": [],
-   "models": [
-    "grok-4",
-    "grok-4.20",
-    "grok-4.20-multi-agent",
-    "grok-4.3",
-    "grok-4.5",
-    "grok-4.6",
-    "grok-4.7"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "tool_calling"
-   ]
-  },
-  {
-   "path": "mlflow/utils/model_catalog/vertex_ai.json",
-   "kind": "config",
-   "lang": null,
-   "lines": 4648,
-   "endpoints": [],
-   "models": [
-    "grok-4.1-fast-non-reasoning",
-    "grok-4.1-fast-reasoning",
-    "grok-4.20-non-reasoning",
-    "grok-4.20-reasoning",
-    "grok-4.3",
-    "grok-4.6",
-    "grok-4.7"
-   ],
-   "env": [],
-   "features": [
-    "embeddings",
-    "image_generation",
-    "reasoning",
-    "tool_calling"
-   ]
-  },
-  {
-   "path": "mlflow/utils/model_catalog/aihubmix.json",
-   "kind": "config",
-   "lang": null,
-   "lines": 1498,
-   "endpoints": [],
-   "models": [
-    "grok-4-20-non-reasoning",
-    "grok-4-20-reasoning",
-    "grok-4.6"
-   ],
-   "env": [],
-   "features": [
-    "reasoning",
-    "tool_calling"
-   ]
-  },
-  {
    "path": "mlflow/utils/model_catalog/azure_ai.json",
    "kind": "config",
    "lang": null,
@@ -285,21 +260,6 @@
    ]
   },
   {
-   "path": "mlflow/utils/model_catalog/replicate.json",
-   "kind": "config",
-   "lang": null,
-   "lines": 707,
-   "endpoints": [],
-   "models": [
-    "grok-4"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "tool_calling"
-   ]
-  },
-  {
    "path": "mlflow/utils/model_catalog/vercel_ai_gateway.json",
    "kind": "config",
    "lang": null,
@@ -324,55 +284,6 @@
    ]
   },
   {
-   "path": "mlflow/utils/model_catalog/perplexity.json",
-   "kind": "config",
-   "lang": null,
-   "lines": 1538,
-   "endpoints": [],
-   "models": [
-    "grok-4-1-fast-non-reasoning",
-    "grok-4.20-multi-agent",
-    "grok-4.20-non-reasoning",
-    "grok-4.20-reasoning",
-    "grok-4.3",
-    "grok-4.5",
-    "grok-4.6",
-    "grok-4.7"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "embeddings",
-    "reasoning",
-    "tool_calling"
-   ]
-  },
-  {
-   "path": "mlflow/utils/model_catalog/oci.json",
-   "kind": "config",
-   "lang": null,
-   "lines": 874,
-   "endpoints": [],
-   "models": [
-    "grok-3",
-    "grok-3-fast",
-    "grok-3-mini",
-    "grok-3-mini-fast",
-    "grok-4",
-    "grok-4-fast",
-    "grok-4.1-fast",
-    "grok-4.20",
-    "grok-4.20-multi-agent",
-    "grok-code-fast-1"
-   ],
-   "env": [],
-   "features": [
-    "embeddings",
-    "reasoning",
-    "tool_calling"
-   ]
-  },
-  {
    "path": "mlflow/utils/model_catalog/bedrock_mantle.json",
    "kind": "config",
    "lang": null,
@@ -381,6 +292,21 @@
    "models": [
     "grok-4.3",
     "grok-4.6"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "mlflow/utils/model_catalog/replicate.json",
+   "kind": "config",
+   "lang": null,
+   "lines": 707,
+   "endpoints": [],
+   "models": [
+    "grok-4"
    ],
    "env": [],
    "features": [
@@ -445,6 +371,114 @@
    ]
   },
   {
+   "path": "mlflow/utils/model_catalog/perplexity.json",
+   "kind": "config",
+   "lang": null,
+   "lines": 1538,
+   "endpoints": [],
+   "models": [
+    "grok-4-1-fast-non-reasoning",
+    "grok-4.20-multi-agent",
+    "grok-4.20-non-reasoning",
+    "grok-4.20-reasoning",
+    "grok-4.3",
+    "grok-4.5",
+    "grok-4.6",
+    "grok-4.7"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "embeddings",
+    "reasoning",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "mlflow/utils/model_catalog/oci.json",
+   "kind": "config",
+   "lang": null,
+   "lines": 874,
+   "endpoints": [],
+   "models": [
+    "grok-3",
+    "grok-3-fast",
+    "grok-3-mini",
+    "grok-3-mini-fast",
+    "grok-4",
+    "grok-4-fast",
+    "grok-4.1-fast",
+    "grok-4.20",
+    "grok-4.20-multi-agent",
+    "grok-code-fast-1"
+   ],
+   "env": [],
+   "features": [
+    "embeddings",
+    "reasoning",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "mlflow/utils/model_catalog/openrouter.json",
+   "kind": "config",
+   "lang": null,
+   "lines": 11441,
+   "endpoints": [],
+   "models": [
+    "grok-4",
+    "grok-4.20",
+    "grok-4.20-multi-agent",
+    "grok-4.3",
+    "grok-4.5",
+    "grok-4.6",
+    "grok-4.7"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "mlflow/utils/model_catalog/databricks.json",
+   "kind": "config",
+   "lang": null,
+   "lines": 1623,
+   "endpoints": [],
+   "models": [
+    "grok-4-6"
+   ],
+   "env": [],
+   "features": [
+    "embeddings",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "mlflow/utils/model_catalog/vertex_ai.json",
+   "kind": "config",
+   "lang": null,
+   "lines": 4648,
+   "endpoints": [],
+   "models": [
+    "grok-4.1-fast-non-reasoning",
+    "grok-4.1-fast-reasoning",
+    "grok-4.20-non-reasoning",
+    "grok-4.20-reasoning",
+    "grok-4.3",
+    "grok-4.6",
+    "grok-4.7"
+   ],
+   "env": [],
+   "features": [
+    "embeddings",
+    "image_generation",
+    "reasoning",
+    "tool_calling"
+   ]
+  },
+  {
    "path": "mlflow/utils/model_catalog/bedrock.json",
    "kind": "config",
    "lang": null,
@@ -463,53 +497,19 @@
    ]
   },
   {
-   "path": "tests/metrics/genai/test_model_utils.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 841,
-   "endpoints": [
-    "/v1/chat/completions",
-    "/v1/completions",
-    "/v1/messages"
-   ],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "structured_output"
-   ]
-  },
-  {
-   "path": "tests/gateway/providers/test_xai.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 77,
+   "path": "mlflow/utils/model_catalog/aihubmix.json",
+   "kind": "config",
+   "lang": null,
+   "lines": 1498,
    "endpoints": [],
    "models": [
-    "grok-3"
-   ],
-   "env": [],
-   "features": []
-  },
-  {
-   "path": "tests/gateway/providers/test_vertex_ai.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 1148,
-   "endpoints": [
-    "/v1/chat/completions",
-    "/v1/messages"
-   ],
-   "models": [
-    "grok-4.1-fast-reasoning"
+    "grok-4-20-non-reasoning",
+    "grok-4-20-reasoning",
+    "grok-4.6"
    ],
    "env": [],
    "features": [
-    "anthropic_compatible",
     "reasoning",
-    "streaming",
     "tool_calling"
    ]
   },

@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-01T17:59:34Z",
  "description": "Community driven AI writer for Community Notes",
  "commit": "b232e59249a151ef2ee9b7c722db7c9afb62497a",
- "indexed_at": "2026-12-09T15:27:20Z",
+ "indexed_at": "2026-12-10T17:15:38Z",
  "status": "ok",
  "clone_kb": 888,
- "seconds": 0.9,
+ "seconds": 0.3,
  "files_scanned": 61,
  "languages": {
   "Python": 58
@@ -50,6 +50,18 @@
  "packages": [],
  "snippets": [
   {
+   "path": "src/rejectors/screenshot_rejector.py",
+   "start": 12,
+   "end": 35,
+   "code": "from data_models.writer_data_models import (\n    PostWithContext,\n    RejectorSampleResult,\n    ScreenshotRejectorResult,\n)\nfrom note_writer.grok_client import GrokClient\nfrom xai_sdk.chat import image\nfrom fetcher.fetcher import (\n    capture_screenshots_for_url,\n    compute_url_hash,\n    extract_base_domain,\n)\nfrom rejectors import find_best_draft, is_draft_on_track_for_submission\nfrom utils.url_utils import URL_PATTERN\n\nfrom utils.log_setup import get_logger\n\nlogger = get_logger(\"screenshot\")\n\n\n_MAX_SAMPLE_SCORE = 1.0\n\n\ndef _extract_urls(text: str) -> list[str]:"
+  },
+  {
+   "path": "src/note_writer/grok_client.py",
+   "start": 1,
+   "end": 21,
+   "code": "import asyncio\nimport re\n\nfrom xai_sdk import AsyncClient\nfrom xai_sdk.chat import user, system\nfrom xai_sdk.tools import web_search, x_search\n\nMAX_MESSAGE_LENGTH = 50 * 1024 * 1024\n\nfrom data_models.writer_data_models import GrokOutput\nfrom note_writer.llm_client import (\n    JSONValidationError,\n    LLMClient,\n    ModelRateLimiter,\n    extract_json_content,\n)\n\nfrom utils.log_setup import get_logger\n\nlogger = get_logger(\"grok_client\")\n"
+  },
+  {
    "path": "src/data_models/arena_config.py",
    "start": 316,
    "end": 339,
@@ -66,18 +78,6 @@
    "start": 20,
    "end": 42,
    "code": "    \"transformers\",\n    \"huggingface_hub\",\n    \"PIL\",\n    \"matplotlib\",\n    \"playwright\",\n    \"websockets\",\n    \"xai_sdk\",\n)\n\n\ndef configure_logging(level: int = logging.INFO) -> None:\n    handler = logging.StreamHandler(sys.stdout)\n    handler.setFormatter(logging.Formatter(LOG_FORMAT, datefmt=DATE_FORMAT))\n    root = logging.getLogger()\n    root.handlers.clear()\n    root.addHandler(handler)\n    root.setLevel(level)\n    for name in _QUIET_LIBRARIES:\n        logging.getLogger(name).setLevel(logging.WARNING)\n\n\ndef get_logger(name: str) -> logging.Logger:\n    return logging.getLogger(name)"
-  },
-  {
-   "path": "src/rejectors/screenshot_rejector.py",
-   "start": 12,
-   "end": 35,
-   "code": "from data_models.writer_data_models import (\n    PostWithContext,\n    RejectorSampleResult,\n    ScreenshotRejectorResult,\n)\nfrom note_writer.grok_client import GrokClient\nfrom xai_sdk.chat import image\nfrom fetcher.fetcher import (\n    capture_screenshots_for_url,\n    compute_url_hash,\n    extract_base_domain,\n)\nfrom rejectors import find_best_draft, is_draft_on_track_for_submission\nfrom utils.url_utils import URL_PATTERN\n\nfrom utils.log_setup import get_logger\n\nlogger = get_logger(\"screenshot\")\n\n\n_MAX_SAMPLE_SCORE = 1.0\n\n\ndef _extract_urls(text: str) -> list[str]:"
-  },
-  {
-   "path": "src/note_writer/grok_client.py",
-   "start": 1,
-   "end": 21,
-   "code": "import asyncio\nimport re\n\nfrom xai_sdk import AsyncClient\nfrom xai_sdk.chat import user, system\nfrom xai_sdk.tools import web_search, x_search\n\nMAX_MESSAGE_LENGTH = 50 * 1024 * 1024\n\nfrom data_models.writer_data_models import GrokOutput\nfrom note_writer.llm_client import (\n    JSONValidationError,\n    LLMClient,\n    ModelRateLimiter,\n    extract_json_content,\n)\n\nfrom utils.log_setup import get_logger\n\nlogger = get_logger(\"grok_client\")\n"
   }
  ],
  "files": [
@@ -102,6 +102,85 @@
    "features": [
     "embeddings"
    ]
+  },
+  {
+   "path": "src/rejectors/rl_rejector.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 148,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": []
+  },
+  {
+   "path": "src/rejectors/revision_rejector.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 193,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": []
+  },
+  {
+   "path": "src/rejectors/recent_context_rejector.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 216,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": []
+  },
+  {
+   "path": "src/rejectors/screenshot_rejector.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 325,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": []
+  },
+  {
+   "path": "src/note_writer/write_note.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 833,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "reasoning",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "src/note_writer/grok_client.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 231,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "grpc",
+    "live_search",
+    "reasoning",
+    "streaming",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "src/workers/consumer.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 529,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": []
   },
   {
    "path": "src/data_models/environment_variables.py",
@@ -144,85 +223,6 @@
    "models": [],
    "env": [],
    "features": []
-  },
-  {
-   "path": "src/workers/consumer.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 529,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": []
-  },
-  {
-   "path": "src/rejectors/revision_rejector.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 193,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": []
-  },
-  {
-   "path": "src/rejectors/screenshot_rejector.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 325,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": []
-  },
-  {
-   "path": "src/rejectors/recent_context_rejector.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 216,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": []
-  },
-  {
-   "path": "src/rejectors/rl_rejector.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 148,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": []
-  },
-  {
-   "path": "src/note_writer/grok_client.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 231,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "grpc",
-    "live_search",
-    "reasoning",
-    "streaming",
-    "tool_calling"
-   ]
-  },
-  {
-   "path": "src/note_writer/write_note.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 833,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "reasoning",
-    "tool_calling"
-   ]
   }
  ]
 }

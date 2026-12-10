@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T10:17:02Z",
  "description": "The agent engineering platform.",
  "commit": "57236d55d9ffc8634bda987861e6fce460aff268",
- "indexed_at": "2026-12-09T15:28:03Z",
+ "indexed_at": "2026-12-10T17:16:01Z",
  "status": "ok",
- "clone_kb": 72220,
- "seconds": 42.9,
+ "clone_kb": 72216,
+ "seconds": 22.7,
  "files_scanned": 2863,
  "languages": {
   "Python": 2615,
@@ -34,27 +34,27 @@
  "models": {
   "grok-4": 6,
   "grok-4.3": 5,
-  "grok-3": 3,
-  "grok-4-fast-reasoning": 3,
   "grok-3-mini": 3,
+  "grok-4-fast-reasoning": 3,
+  "grok-3": 3,
   "grok-4.20-0309-non-reasoning": 3,
   "grok-4.20-0309-reasoning": 3,
-  "grok-4-0709": 2,
-  "grok-4-fast-non-reasoning": 2,
-  "grok-code-fast": 2,
   "grok-4.5": 2,
   "grok-4.6": 2,
   "grok-4.7": 2,
+  "grok-4-0709": 2,
+  "grok-4-fast-non-reasoning": 2,
+  "grok-code-fast": 2,
   "grok-imagine-image": 2,
   "grok-imagine-video": 2,
-  "grok-2": 1,
+  "grok-4.20": 1,
+  "grok-4.20-multi-agent": 1,
   "grok-code-fast-1": 1,
   "grok-4.20-multi-agent-0309": 1,
   "grok-imagine-image-quality": 1,
   "grok-imagine-video-1.5": 1,
-  "grok-4.20": 1,
-  "grok-4.20-multi-agent": 1,
-  "grok-beta": 1
+  "grok-beta": 1,
+  "grok-2": 1
  },
  "env_vars": {
   "XAI_API_KEY": 5,
@@ -110,12 +110,6 @@
  ],
  "snippets": [
   {
-   "path": "libs/langchain/langchain_classic/chat_models/base.py",
-   "start": 499,
-   "end": 522,
-   "code": "    if model_provider == \"ibm\":\n        _check_pkg(\"langchain_ibm\", \"ChatWatsonx\")\n        from langchain_ibm import ChatWatsonx\n\n        return ChatWatsonx(model_id=model, **kwargs)\n    if model_provider == \"xai\":\n        _check_pkg(\"langchain_xai\", \"ChatXAI\")\n        from langchain_xai import ChatXAI\n\n        return ChatXAI(model=model, **kwargs)\n    if model_provider == \"perplexity\":\n        _check_pkg(\"langchain_perplexity\", \"ChatPerplexity\")\n        from langchain_perplexity import ChatPerplexity\n\n        return ChatPerplexity(model=model, **kwargs)\n    if model_provider == \"upstage\":\n        _check_pkg(\"langchain_upstage\", \"ChatUpstage\")\n        from langchain_upstage import ChatUpstage\n\n        return ChatUpstage(model=model, **kwargs)\n    supported = \", \".join(_SUPPORTED_PROVIDERS)\n    msg = (\n        f\"Unsupported {model_provider=}.\\n\\nSupported model providers are: {supported}\"\n    )"
-  },
-  {
    "path": "libs/partners/openai/langchain_openai/chat_models/base.py",
    "start": 1381,
    "end": 1404,
@@ -146,6 +140,12 @@
    "code": "    \"ollama\": (\"langchain_ollama\", \"ChatOllama\", _call),\n    \"openai\": (\"langchain_openai\", \"ChatOpenAI\", _call),\n    \"openrouter\": (\"langchain_openrouter\", \"ChatOpenRouter\", _call),\n    \"perplexity\": (\"langchain_perplexity\", \"ChatPerplexity\", _call),\n    \"together\": (\"langchain_together\", \"ChatTogether\", _call),\n    \"upstage\": (\"langchain_upstage\", \"ChatUpstage\", _call),\n    \"xai\": (\"langchain_xai\", \"ChatXAI\", _call),\n}\n\"\"\"Registry mapping provider names to their import configuration.\n\nEach entry maps a provider key to a tuple of:\n\n- `module_path`: The Python module path containing the chat model class.\n\n    This may be a submodule (e.g., `'langchain_azure_ai.chat_models'`) if the class is\n    not exported from the package root.\n- `class_name`: The name of the chat model class to import.\n- `creator_func`: A callable that instantiates the class with provided kwargs.\n\n!!! note\n\n    This dict is not exhaustive of all providers supported by LangChain, but is\n    meant to cover the most popular ones and serve as a template for adding more\n    providers in the future. If a provider is not in this dict, it can still be"
   },
   {
+   "path": "libs/langchain/langchain_classic/chat_models/base.py",
+   "start": 499,
+   "end": 522,
+   "code": "    if model_provider == \"ibm\":\n        _check_pkg(\"langchain_ibm\", \"ChatWatsonx\")\n        from langchain_ibm import ChatWatsonx\n\n        return ChatWatsonx(model_id=model, **kwargs)\n    if model_provider == \"xai\":\n        _check_pkg(\"langchain_xai\", \"ChatXAI\")\n        from langchain_xai import ChatXAI\n\n        return ChatXAI(model=model, **kwargs)\n    if model_provider == \"perplexity\":\n        _check_pkg(\"langchain_perplexity\", \"ChatPerplexity\")\n        from langchain_perplexity import ChatPerplexity\n\n        return ChatPerplexity(model=model, **kwargs)\n    if model_provider == \"upstage\":\n        _check_pkg(\"langchain_upstage\", \"ChatUpstage\")\n        from langchain_upstage import ChatUpstage\n\n        return ChatUpstage(model=model, **kwargs)\n    supported = \", \".join(_SUPPORTED_PROVIDERS)\n    msg = (\n        f\"Unsupported {model_provider=}.\\n\\nSupported model providers are: {supported}\"\n    )"
+  },
+  {
    "path": "libs/core/langchain_core/load/mapping.py",
    "start": 275,
    "end": 298,
@@ -166,141 +166,6 @@
    ]
   },
   {
-   "path": "openwiki/chat-models.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 834,
-   "endpoints": [],
-   "models": [
-    "grok-2"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "openai_compatible",
-    "reasoning",
-    "streaming",
-    "structured_output",
-    "tool_calling",
-    "vision"
-   ]
-  },
-  {
-   "path": "openwiki/model-initialization.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 636,
-   "endpoints": [
-    "/v1/chat/completions"
-   ],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "structured_output"
-   ]
-  },
-  {
-   "path": ".github/ISSUE_TEMPLATE/feature-request.yml",
-   "kind": "config",
-   "lang": null,
-   "lines": 167,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": ".github/ISSUE_TEMPLATE/task.yml",
-   "kind": "config",
-   "lang": null,
-   "lines": 121,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": ".github/ISSUE_TEMPLATE/privileged.yml",
-   "kind": "config",
-   "lang": null,
-   "lines": 50,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": ".github/ISSUE_TEMPLATE/bug-report.yml",
-   "kind": "config",
-   "lang": null,
-   "lines": 165,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": ".github/workflows/_release.yml",
-   "kind": "config",
-   "lang": null,
-   "lines": 920,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": ".github/workflows/auto-label-by-package.yml",
-   "kind": "config",
-   "lang": null,
-   "lines": 117,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": ".github/workflows/integration_tests.yml",
-   "kind": "config",
-   "lang": null,
-   "lines": 411,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": ".github/workflows/refresh_model_profiles.yml",
-   "kind": "config",
-   "lang": null,
-   "lines": 159,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
    "path": "libs/README.md",
    "kind": "doc",
    "lang": null,
@@ -313,30 +178,22 @@
    ]
   },
   {
-   "path": "libs/langchain/pyproject.toml",
-   "kind": "config",
-   "lang": null,
-   "lines": 228,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "grpc"
-   ]
-  },
-  {
-   "path": "libs/langchain/langchain_classic/chat_models/base.py",
+   "path": "libs/partners/openrouter/langchain_openrouter/data/_profiles.py",
    "kind": "source",
    "lang": "Python",
-   "lines": 1068,
+   "lines": 8696,
    "endpoints": [],
-   "models": [],
+   "models": [
+    "grok-4.20",
+    "grok-4.20-multi-agent",
+    "grok-4.3",
+    "grok-4.5",
+    "grok-4.6",
+    "grok-4.7"
+   ],
    "env": [],
    "features": [
     "anthropic_compatible",
-    "openai_compatible",
-    "streaming",
     "structured_output"
    ]
   },
@@ -386,22 +243,6 @@
    "features": []
   },
   {
-   "path": "libs/partners/xai/tests/integration_tests/test_chat_models_standard.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 82,
-   "endpoints": [],
-   "models": [
-    "grok-3",
-    "grok-4-fast-reasoning"
-   ],
-   "env": [],
-   "features": [
-    "reasoning",
-    "tool_calling"
-   ]
-  },
-  {
    "path": "libs/partners/xai/tests/integration_tests/test_chat_models.py",
    "kind": "test",
    "lang": "Python",
@@ -420,40 +261,20 @@
    ]
   },
   {
-   "path": "libs/partners/xai/tests/unit_tests/test_chat_models_standard.py",
+   "path": "libs/partners/xai/tests/integration_tests/test_chat_models_standard.py",
    "kind": "test",
    "lang": "Python",
-   "lines": 35,
+   "lines": 82,
    "endpoints": [],
    "models": [
-    "grok-4"
+    "grok-3",
+    "grok-4-fast-reasoning"
    ],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": []
-  },
-  {
-   "path": "libs/partners/xai/tests/unit_tests/test_imports.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 7,
-   "endpoints": [],
-   "models": [],
    "env": [],
-   "features": []
-  },
-  {
-   "path": "libs/partners/xai/tests/unit_tests/__init__.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 3,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": []
+   "features": [
+    "reasoning",
+    "tool_calling"
+   ]
   },
   {
    "path": "libs/partners/xai/tests/unit_tests/test_chat_models.py",
@@ -482,6 +303,42 @@
    ]
   },
   {
+   "path": "libs/partners/xai/tests/unit_tests/test_chat_models_standard.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 35,
+   "endpoints": [],
+   "models": [
+    "grok-4"
+   ],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": []
+  },
+  {
+   "path": "libs/partners/xai/tests/unit_tests/__init__.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 3,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": []
+  },
+  {
+   "path": "libs/partners/xai/tests/unit_tests/test_imports.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 7,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": []
+  },
+  {
    "path": "libs/partners/xai/tests/unit_tests/test_secrets.py",
    "kind": "test",
    "lang": "Python",
@@ -498,6 +355,16 @@
    "kind": "source",
    "lang": "Python",
    "lines": 65,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": []
+  },
+  {
+   "path": "libs/partners/xai/langchain_xai/_version.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 3,
    "endpoints": [],
    "models": [],
    "env": [],
@@ -542,14 +409,18 @@
    "features": []
   },
   {
-   "path": "libs/partners/xai/langchain_xai/_version.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 3,
+   "path": "libs/partners/xai/langchain_xai/data/profile_augmentations.toml",
+   "kind": "config",
+   "lang": null,
+   "lines": 8,
    "endpoints": [],
-   "models": [],
+   "models": [
+    "grok-4.3"
+   ],
    "env": [],
-   "features": []
+   "features": [
+    "reasoning"
+   ]
   },
   {
    "path": "libs/partners/xai/langchain_xai/data/_profiles.py",
@@ -574,40 +445,6 @@
    "features": [
     "image_generation",
     "reasoning",
-    "structured_output"
-   ]
-  },
-  {
-   "path": "libs/partners/xai/langchain_xai/data/profile_augmentations.toml",
-   "kind": "config",
-   "lang": null,
-   "lines": 8,
-   "endpoints": [],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [],
-   "features": [
-    "reasoning"
-   ]
-  },
-  {
-   "path": "libs/partners/openrouter/langchain_openrouter/data/_profiles.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 8696,
-   "endpoints": [],
-   "models": [
-    "grok-4.20",
-    "grok-4.20-multi-agent",
-    "grok-4.3",
-    "grok-4.5",
-    "grok-4.6",
-    "grok-4.7"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
     "structured_output"
    ]
   },
@@ -692,6 +529,46 @@
    ]
   },
   {
+   "path": "libs/langchain/pyproject.toml",
+   "kind": "config",
+   "lang": null,
+   "lines": 228,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "grpc"
+   ]
+  },
+  {
+   "path": "libs/langchain/langchain_classic/chat_models/base.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 1068,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "openai_compatible",
+    "streaming",
+    "structured_output"
+   ]
+  },
+  {
+   "path": "libs/core/langchain_core/load/mapping.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 1097,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
    "path": "libs/core/langchain_core/load/load.py",
    "kind": "source",
    "lang": "Python",
@@ -704,10 +581,133 @@
    ]
   },
   {
-   "path": "libs/core/langchain_core/load/mapping.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 1097,
+   "path": "openwiki/chat-models.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 834,
+   "endpoints": [],
+   "models": [
+    "grok-2"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "openai_compatible",
+    "reasoning",
+    "streaming",
+    "structured_output",
+    "tool_calling",
+    "vision"
+   ]
+  },
+  {
+   "path": "openwiki/model-initialization.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 636,
+   "endpoints": [
+    "/v1/chat/completions"
+   ],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "structured_output"
+   ]
+  },
+  {
+   "path": ".github/workflows/integration_tests.yml",
+   "kind": "config",
+   "lang": null,
+   "lines": 411,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": ".github/workflows/auto-label-by-package.yml",
+   "kind": "config",
+   "lang": null,
+   "lines": 117,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": ".github/workflows/refresh_model_profiles.yml",
+   "kind": "config",
+   "lang": null,
+   "lines": 159,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": ".github/workflows/_release.yml",
+   "kind": "config",
+   "lang": null,
+   "lines": 920,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": ".github/ISSUE_TEMPLATE/privileged.yml",
+   "kind": "config",
+   "lang": null,
+   "lines": 50,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": ".github/ISSUE_TEMPLATE/feature-request.yml",
+   "kind": "config",
+   "lang": null,
+   "lines": 167,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": ".github/ISSUE_TEMPLATE/task.yml",
+   "kind": "config",
+   "lang": null,
+   "lines": 121,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": ".github/ISSUE_TEMPLATE/bug-report.yml",
+   "kind": "config",
+   "lang": null,
+   "lines": 165,
    "endpoints": [],
    "models": [],
    "env": [],

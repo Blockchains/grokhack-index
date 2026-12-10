@@ -8,10 +8,10 @@
  "pushed_at": "2026-07-06T14:05:33Z",
  "description": "An open-source coding agent for the Grok API",
  "commit": "fb97af83f06dca873281d60168430f06c8de6324",
- "indexed_at": "2026-12-09T15:33:22Z",
+ "indexed_at": "2026-12-10T17:19:37Z",
  "status": "ok",
  "clone_kb": 2824,
- "seconds": 3.6,
+ "seconds": 2.3,
  "files_scanned": 164,
  "languages": {
   "TypeScript": 146
@@ -30,8 +30,8 @@
  "models": {
   "grok-4.3": 10,
   "grok-4.20-non-reasoning": 8,
-  "grok-4.20-multi-agent-0309": 5,
   "grok-3-mini": 5,
+  "grok-4.20-multi-agent-0309": 5,
   "grok-code-fast-1": 4,
   "grok-3": 3,
   "grok-4.20-multi-agent": 3,
@@ -62,8 +62,8 @@
   "structured_output": 5,
   "tool_calling": 4,
   "streaming": 3,
-  "image_generation": 2,
   "vision": 2,
+  "image_generation": 2,
   "mcp": 2,
   "live_search": 1,
   "voice_realtime": 1
@@ -117,16 +117,20 @@
    ]
   },
   {
-   "path": ".env.example",
-   "kind": "config",
+   "path": "CHANGELOG.md",
+   "kind": "doc",
    "lang": null,
-   "lines": 14,
+   "lines": 154,
    "endpoints": [],
    "models": [
-    "grok-4.3"
+    "grok-3-mini"
    ],
    "env": [],
-   "features": []
+   "features": [
+    "mcp",
+    "reasoning",
+    "voice_realtime"
+   ]
   },
   {
    "path": "README.md",
@@ -147,20 +151,16 @@
    ]
   },
   {
-   "path": "CHANGELOG.md",
-   "kind": "doc",
+   "path": ".env.example",
+   "kind": "config",
    "lang": null,
-   "lines": 154,
+   "lines": 14,
    "endpoints": [],
    "models": [
-    "grok-3-mini"
+    "grok-4.3"
    ],
    "env": [],
-   "features": [
-    "mcp",
-    "reasoning",
-    "voice_realtime"
-   ]
+   "features": []
   },
   {
    "path": "AGENTS.md",
@@ -186,16 +186,6 @@
    ]
   },
   {
-   "path": "src/tools/computer.test.ts",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 187,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": []
-  },
-  {
    "path": "src/grok/client.test.ts",
    "kind": "test",
    "lang": "TypeScript",
@@ -216,75 +206,6 @@
    "features": [
     "openai_compatible",
     "reasoning"
-   ]
-  },
-  {
-   "path": "src/grok/tools.ts",
-   "kind": "source",
-   "lang": "TypeScript",
-   "lines": 1007,
-   "endpoints": [],
-   "models": [
-    "grok-4.20-non-reasoning"
-   ],
-   "env": [],
-   "features": [
-    "image_generation",
-    "live_search",
-    "reasoning",
-    "tool_calling"
-   ]
-  },
-  {
-   "path": "src/grok/client.ts",
-   "kind": "source",
-   "lang": "TypeScript",
-   "lines": 140,
-   "endpoints": [],
-   "models": [
-    "grok-4.20-non-reasoning"
-   ],
-   "env": [],
-   "features": [
-    "reasoning"
-   ]
-  },
-  {
-   "path": "src/grok/models.test.ts",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 48,
-   "endpoints": [],
-   "models": [
-    "grok-3",
-    "grok-3-mini",
-    "grok-4-1-fast",
-    "grok-4.20-0309-non-reasoning",
-    "grok-4.20-multi-agent",
-    "grok-4.20-multi-agent-0309",
-    "grok-4.20-multi-agent-beta",
-    "grok-4.20-non-reasoning",
-    "grok-4.3",
-    "grok-code-fast-1"
-   ],
-   "env": [],
-   "features": [
-    "reasoning"
-   ]
-  },
-  {
-   "path": "src/grok/media.test.ts",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 138,
-   "endpoints": [],
-   "models": [
-    "grok-imagine-image",
-    "grok-imagine-video"
-   ],
-   "env": [],
-   "features": [
-    "image_generation"
    ]
   },
   {
@@ -323,6 +244,58 @@
    ]
   },
   {
+   "path": "src/grok/models.test.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 48,
+   "endpoints": [],
+   "models": [
+    "grok-3",
+    "grok-3-mini",
+    "grok-4-1-fast",
+    "grok-4.20-0309-non-reasoning",
+    "grok-4.20-multi-agent",
+    "grok-4.20-multi-agent-0309",
+    "grok-4.20-multi-agent-beta",
+    "grok-4.20-non-reasoning",
+    "grok-4.3",
+    "grok-code-fast-1"
+   ],
+   "env": [],
+   "features": [
+    "reasoning"
+   ]
+  },
+  {
+   "path": "src/grok/client.ts",
+   "kind": "source",
+   "lang": "TypeScript",
+   "lines": 140,
+   "endpoints": [],
+   "models": [
+    "grok-4.20-non-reasoning"
+   ],
+   "env": [],
+   "features": [
+    "reasoning"
+   ]
+  },
+  {
+   "path": "src/grok/media.test.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 138,
+   "endpoints": [],
+   "models": [
+    "grok-imagine-image",
+    "grok-imagine-video"
+   ],
+   "env": [],
+   "features": [
+    "image_generation"
+   ]
+  },
+  {
    "path": "src/grok/batch.ts",
    "kind": "source",
    "lang": "TypeScript",
@@ -353,15 +326,20 @@
    ]
   },
   {
-   "path": "src/agent/vision-input.test.ts",
-   "kind": "test",
+   "path": "src/grok/tools.ts",
+   "kind": "source",
    "lang": "TypeScript",
-   "lines": 59,
+   "lines": 1007,
    "endpoints": [],
-   "models": [],
+   "models": [
+    "grok-4.20-non-reasoning"
+   ],
    "env": [],
    "features": [
-    "vision"
+    "image_generation",
+    "live_search",
+    "reasoning",
+    "tool_calling"
    ]
   },
   {
@@ -375,6 +353,33 @@
    ],
    "env": [],
    "features": []
+  },
+  {
+   "path": "src/agent/recap.test.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 158,
+   "endpoints": [],
+   "models": [
+    "grok-4.20-non-reasoning",
+    "grok-4.3"
+   ],
+   "env": [],
+   "features": [
+    "reasoning"
+   ]
+  },
+  {
+   "path": "src/agent/vision-input.test.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 59,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "vision"
+   ]
   },
   {
    "path": "src/agent/agent.ts",
@@ -396,19 +401,30 @@
    ]
   },
   {
-   "path": "src/agent/recap.test.ts",
-   "kind": "test",
+   "path": "src/ui/app.tsx",
+   "kind": "source",
    "lang": "TypeScript",
-   "lines": 158,
+   "lines": 5862,
    "endpoints": [],
-   "models": [
-    "grok-4.20-non-reasoning",
-    "grok-4.3"
-   ],
+   "models": [],
    "env": [],
    "features": [
-    "reasoning"
+    "mcp",
+    "reasoning",
+    "streaming",
+    "structured_output",
+    "tool_calling"
    ]
+  },
+  {
+   "path": "src/tools/computer.test.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 187,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": []
   },
   {
    "path": "src/audio/stt/grok-stt.ts",
@@ -446,6 +462,20 @@
    ]
   },
   {
+   "path": "src/utils/settings.ts",
+   "kind": "source",
+   "lang": "TypeScript",
+   "lines": 671,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "reasoning",
+    "structured_output",
+    "voice_realtime"
+   ]
+  },
+  {
    "path": "src/utils/subagents-settings.test.ts",
    "kind": "test",
    "lang": "TypeScript",
@@ -463,36 +493,6 @@
    "env": [],
    "features": [
     "reasoning"
-   ]
-  },
-  {
-   "path": "src/utils/settings.ts",
-   "kind": "source",
-   "lang": "TypeScript",
-   "lines": 671,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "reasoning",
-    "structured_output",
-    "voice_realtime"
-   ]
-  },
-  {
-   "path": "src/ui/app.tsx",
-   "kind": "source",
-   "lang": "TypeScript",
-   "lines": 5862,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "mcp",
-    "reasoning",
-    "streaming",
-    "structured_output",
-    "tool_calling"
    ]
   },
   {

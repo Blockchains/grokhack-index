@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-03T03:26:57Z",
  "description": "Algorithm powering the For You feed on X",
  "commit": "b412112d03f27acbfd668e0cc040abcafa1080c1",
- "indexed_at": "2026-12-09T15:27:29Z",
+ "indexed_at": "2026-12-10T17:15:43Z",
  "status": "ok",
  "clone_kb": 26604,
- "seconds": 11.0,
+ "seconds": 5.7,
  "files_scanned": 1933,
  "languages": {
   "Scala": 568,
@@ -57,9 +57,9 @@
   "grpc": 3,
   "reasoning": 2,
   "vision": 2,
-  "embeddings": 1,
   "live_search": 1,
   "tool_calling": 1,
+  "embeddings": 1,
   "image_generation": 1
  },
  "sdk_exports": [
@@ -77,16 +77,16 @@
  "packages": [],
  "snippets": [
   {
-   "path": "grox/config/config.py",
-   "start": 47,
-   "end": 70,
-   "code": "        )\n    except (FileNotFoundError, PermissionError):\n        return \"\"\n\n\ndef _read_xai_api_key() -> str:\n    return os.getenv(\"XAI_API_KEY\") or \"\"\n\n\nclass ModelConfig(BaseModel):\n    model_config = _FROZEN\n\n    model_name: str\n    endpoint: str\n    timeout: int = 60\n    max_resp_len: int = 8092\n    temperature: float = 0.7\n    bearer_token: str = Field(default_factory=_read_bearer_token)\n    priority_header: str = \"\"\n    priority: int = 15\n\n\nclass EapiModelConfig(BaseModel):\n    model_config = _FROZEN"
-  },
-  {
    "path": "grox/libs/grok_sampler/eapi_sampler.py",
    "start": 5,
    "end": 28,
    "code": "from dataclasses import dataclass, field\nfrom asyncio import get_running_loop\n\nimport grpc.aio\nfrom monitor.metrics import Metrics\n\nfrom xai_sdk import AsyncClient\nfrom xai_sdk.proto import chat_pb2\nfrom xai_sdk.tools import web_search\n\nfrom grok_sampler.config import EapiModelConfig\n\nlogger = logging.getLogger(__name__)\n\nMAX_SEARCH_DOMAINS = 5\n\n\ndef get_loop_id() -> int:\n    return id(get_running_loop())\n\n\ndef _rpc_request_id(error: Exception) -> str | None:\n    if not isinstance(error, grpc.aio.AioRpcError):\n        return None"
+  },
+  {
+   "path": "grox/config/config.py",
+   "start": 47,
+   "end": 70,
+   "code": "        )\n    except (FileNotFoundError, PermissionError):\n        return \"\"\n\n\ndef _read_xai_api_key() -> str:\n    return os.getenv(\"XAI_API_KEY\") or \"\"\n\n\nclass ModelConfig(BaseModel):\n    model_config = _FROZEN\n\n    model_name: str\n    endpoint: str\n    timeout: int = 60\n    max_resp_len: int = 8092\n    temperature: float = 0.7\n    bearer_token: str = Field(default_factory=_read_bearer_token)\n    priority_header: str = \"\"\n    priority: int = 15\n\n\nclass EapiModelConfig(BaseModel):\n    model_config = _FROZEN"
   },
   {
    "path": "grox/core/lm/convo.py",
@@ -96,6 +96,24 @@
   }
  ],
  "files": [
+  {
+   "path": "grox/libs/grok_sampler/eapi_sampler.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 221,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "grpc",
+    "live_search",
+    "reasoning",
+    "tool_calling",
+    "vision"
+   ]
+  },
   {
    "path": "grox/config/config.py",
    "kind": "source",
@@ -130,24 +148,6 @@
     "embeddings",
     "grpc",
     "reasoning"
-   ]
-  },
-  {
-   "path": "grox/libs/grok_sampler/eapi_sampler.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 221,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "grpc",
-    "live_search",
-    "reasoning",
-    "tool_calling",
-    "vision"
    ]
   },
   {

@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-01T13:16:08Z",
  "description": "Claude Code plugin that asks several AI coding agents the same question and shows their answers side by side. Gemini, OpenAI, Grok, Perplexity, Kimi and any model OpenRouter routes to over API; codex, antigravity, grok, kimi and cursor CLIs on subscription auth; ollama locally. Codex specialists take coding tasks on their own branch (experimental).",
  "commit": "5e4267ceddd7f316d2e508db894141ffe9621950",
- "indexed_at": "2026-12-09T15:28:17Z",
+ "indexed_at": "2026-12-10T17:16:15Z",
  "status": "ok",
  "clone_kb": 6480,
- "seconds": 2.1,
+ "seconds": 1.0,
  "files_scanned": 170,
  "languages": {
   "TypeScript": 30,
@@ -35,11 +35,11 @@
   "grok-4.6": 5,
   "grok-3-mini": 2,
   "grok-4": 2,
-  "grok-4.3": 1,
   "grok-4.20-reasoning": 1,
   "grok-4.5": 1,
   "grok-4.7": 1,
   "grok-4.x": 1,
+  "grok-4.3": 1,
   "grok-4.20-non-reasoning-latest": 1
  },
  "env_vars": {
@@ -47,55 +47,15 @@
  },
  "features": {
   "anthropic_compatible": 2,
-  "mcp": 1,
+  "voice_realtime": 1,
   "reasoning": 1,
   "vision": 1,
-  "voice_realtime": 1
+  "mcp": 1
  },
  "sdk_exports": [],
  "packages": [],
  "snippets": [],
  "files": [
-  {
-   "path": "TESTING.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 752,
-   "endpoints": [
-    "/v1/models"
-   ],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "tool_calling",
-    "vision"
-   ]
-  },
-  {
-   "path": "README.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 1001,
-   "endpoints": [],
-   "models": [
-    "grok-3-mini",
-    "grok-4",
-    "grok-4.3",
-    "grok-4.6"
-   ],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "mcp",
-    "reasoning",
-    "structured_output",
-    "voice_realtime"
-   ]
-  },
   {
    "path": "CHANGELOG.md",
    "kind": "doc",
@@ -126,44 +86,60 @@
    ]
   },
   {
-   "path": "skills/provider-integration/SKILL.md",
+   "path": "README.md",
    "kind": "doc",
    "lang": null,
-   "lines": 44,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "skills/deep-execution/agent-prompt-template.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 107,
+   "lines": 1001,
    "endpoints": [],
    "models": [
+    "grok-3-mini",
+    "grok-4",
+    "grok-4.3",
     "grok-4.6"
    ],
-   "env": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
    "features": [
-    "structured_output"
+    "anthropic_compatible",
+    "mcp",
+    "reasoning",
+    "structured_output",
+    "voice_realtime"
    ]
   },
   {
-   "path": "scripts/query-council.sh",
-   "kind": "source",
+   "path": "TESTING.md",
+   "kind": "doc",
    "lang": null,
-   "lines": 1078,
+   "lines": 752,
+   "endpoints": [
+    "/v1/models"
+   ],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "tool_calling",
+    "vision"
+   ]
+  },
+  {
+   "path": "docs/ARCHITECTURE.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 757,
    "endpoints": [],
    "models": [],
    "env": [
     "XAI_API_KEY"
    ],
-   "features": []
+   "features": [
+    "anthropic_compatible",
+    "structured_output",
+    "vision"
+   ]
   },
   {
    "path": "scripts/check-status.sh",
@@ -181,39 +157,16 @@
    "features": []
   },
   {
-   "path": "scripts/providers/grok-cli.sh",
+   "path": "scripts/query-council.sh",
    "kind": "source",
    "lang": null,
-   "lines": 93,
+   "lines": 1078,
    "endpoints": [],
    "models": [],
    "env": [
     "XAI_API_KEY"
    ],
-   "features": [
-    "mcp"
-   ]
-  },
-  {
-   "path": "scripts/providers/grok.sh",
-   "kind": "source",
-   "lang": null,
-   "lines": 141,
-   "endpoints": [
-    "/v1/chat/completions"
-   ],
-   "models": [
-    "grok-3-mini",
-    "grok-4",
-    "grok-4.20-non-reasoning-latest"
-   ],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "reasoning",
-    "vision"
-   ]
+   "features": []
   },
   {
    "path": "scripts/lib/keys.sh",
@@ -257,6 +210,41 @@
    ]
   },
   {
+   "path": "scripts/providers/grok.sh",
+   "kind": "source",
+   "lang": null,
+   "lines": 141,
+   "endpoints": [
+    "/v1/chat/completions"
+   ],
+   "models": [
+    "grok-3-mini",
+    "grok-4",
+    "grok-4.20-non-reasoning-latest"
+   ],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "reasoning",
+    "vision"
+   ]
+  },
+  {
+   "path": "scripts/providers/grok-cli.sh",
+   "kind": "source",
+   "lang": null,
+   "lines": 93,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "mcp"
+   ]
+  },
+  {
    "path": "mods/council-pane/tests/view.test.ts",
    "kind": "test",
    "lang": "TypeScript",
@@ -269,19 +257,31 @@
    "features": []
   },
   {
-   "path": "docs/ARCHITECTURE.md",
+   "path": "skills/deep-execution/agent-prompt-template.md",
    "kind": "doc",
    "lang": null,
-   "lines": 757,
+   "lines": 107,
+   "endpoints": [],
+   "models": [
+    "grok-4.6"
+   ],
+   "env": [],
+   "features": [
+    "structured_output"
+   ]
+  },
+  {
+   "path": "skills/provider-integration/SKILL.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 44,
    "endpoints": [],
    "models": [],
    "env": [
     "XAI_API_KEY"
    ],
    "features": [
-    "anthropic_compatible",
-    "structured_output",
-    "vision"
+    "anthropic_compatible"
    ]
   }
  ]

@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T06:22:20Z",
  "description": "\ud83d\udc38 Read Frog - Language Learning & Translate | \ud83d\udc38 \u966a\u8bfb\u86d9 - \u8bed\u8a00\u5b66\u4e60\u4e0e\u7ffb\u8bd1",
  "commit": "766b7d335ead6538061853ff3fb3b0a05ec5906c",
- "indexed_at": "2026-12-09T15:35:45Z",
+ "indexed_at": "2026-12-10T17:21:05Z",
  "status": "ok",
  "clone_kb": 79036,
- "seconds": 6.5,
+ "seconds": 3.4,
  "files_scanned": 1706,
  "languages": {
   "TypeScript": 1462,
@@ -21,9 +21,9 @@
  "grok_files": 18,
  "grok_files_by_kind": {
   "config": 2,
-  "doc": 1,
   "source": 5,
-  "test": 10
+  "test": 10,
+  "doc": 1
  },
  "hosts": {
   "api.x.ai": 1
@@ -130,20 +130,6 @@
    ]
   },
   {
-   "path": ".claude/commands/add-provider.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 33,
-   "endpoints": [],
-   "models": [
-    "grok-4-fast"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
    "path": "src/utils/constants/models.ts",
    "kind": "source",
    "lang": "TypeScript",
@@ -212,40 +198,10 @@
    ]
   },
   {
-   "path": "src/utils/config/__tests__/example/v042.ts",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 501,
-   "endpoints": [],
-   "models": [
-    "grok-3"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "voice_realtime"
-   ]
-  },
-  {
    "path": "src/utils/config/__tests__/example/v039.ts",
    "kind": "test",
    "lang": "TypeScript",
    "lines": 478,
-   "endpoints": [],
-   "models": [
-    "grok-3"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "voice_realtime"
-   ]
-  },
-  {
-   "path": "src/utils/config/__tests__/example/v041.ts",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 501,
    "endpoints": [],
    "models": [
     "grok-3"
@@ -287,18 +243,33 @@
    ]
   },
   {
-   "path": "src/utils/config/__tests__/migration-scripts/v081-to-v082.test.ts",
+   "path": "src/utils/config/__tests__/example/v041.ts",
    "kind": "test",
    "lang": "TypeScript",
-   "lines": 167,
+   "lines": 501,
    "endpoints": [],
    "models": [
-    "grok-4-fast"
+    "grok-3"
    ],
    "env": [],
    "features": [
     "anthropic_compatible",
-    "reasoning"
+    "voice_realtime"
+   ]
+  },
+  {
+   "path": "src/utils/config/__tests__/example/v042.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 501,
+   "endpoints": [],
+   "models": [
+    "grok-3"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "voice_realtime"
    ]
   },
   {
@@ -332,6 +303,21 @@
    ],
    "env": [],
    "features": [
+    "reasoning"
+   ]
+  },
+  {
+   "path": "src/utils/config/__tests__/migration-scripts/v081-to-v082.test.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 167,
+   "endpoints": [],
+   "models": [
+    "grok-4-fast"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
     "reasoning"
    ]
   },
@@ -446,6 +432,20 @@
    "features": [
     "anthropic_compatible",
     "openai_compatible"
+   ]
+  },
+  {
+   "path": ".claude/commands/add-provider.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 33,
+   "endpoints": [],
+   "models": [
+    "grok-4-fast"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
    ]
   }
  ]

@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-03T11:46:21Z",
  "description": "MiMo Code: Where Models and Agents Co-Evolve",
  "commit": "6babeb0b98f9b4818bddf04a4331edfee04dbf85",
- "indexed_at": "2026-12-09T15:33:31Z",
+ "indexed_at": "2026-12-10T17:19:36Z",
  "status": "ok",
  "clone_kb": 38876,
- "seconds": 23.3,
+ "seconds": 12.0,
  "files_scanned": 1925,
  "languages": {
   "TypeScript": 1347,
@@ -52,6 +52,12 @@
  "packages": [],
  "snippets": [
   {
+   "path": "packages/cli/src/plugin/xai.ts",
+   "start": 511,
+   "end": 534,
+   "code": "        // provider onto one HTTP call so we don't replay a rotating refresh_token.\n        let refreshPromise: Promise<RefreshResult> | undefined\n\n        return {\n          // Dummy bearer keeps the AI SDK from bailing on \"missing apiKey\"; the\n          // real OAuth token is injected by the fetch override below.\n          // We intentionally do NOT set baseURL \u2014 @ai-sdk/xai already defaults\n          // to https://api.x.ai/v1 and overriding here would silently route\n          // around a user-configured gateway.\n          apiKey: OAUTH_DUMMY_KEY,\n          async fetch(requestInput: RequestInfo | URL, init?: RequestInit) {\n            let currentAuth = await getAuth()\n            // Auth can flip from oauth to api mid-session (user re-runs\n            // /connect with a pasted key). When that happens, pass the\n            // request through untouched so the AI SDK's own apiKey-based\n            // Authorization header reaches xAI unmodified.\n            if (currentAuth.type !== \"oauth\") return fetch(requestInput, init)\n\n            // Refresh either when the stored expires timestamp is within the\n            // skew window, or \u2014 for JWT access tokens \u2014 when the JWT exp\n            // claim itself is. The stored expires field is best-effort\n            // (xAI doesn't always return expires_in) so the JWT check is the\n            // load-bearing one for tokens that lack a fresh stored deadline.\n            const expiresSoon ="
+  },
+  {
    "path": "packages/cli/src/provider/provider.ts",
    "start": 242,
    "end": 265,
@@ -62,12 +68,6 @@
    "start": 1098,
    "end": 1121,
    "code": "//                    `OpenAIResponsesLanguageModel` from `@ai-sdk/openai/internal`\n//   provider.ts:379  azure-cognitive-services  @ai-sdk/azure   \u2192 covered by the above\n//                    (catalog pins the provider's npm to `@ai-sdk/azure`)\n//   provider.ts:340  github-copilot            \u2192 the npm id resolves to the VENDORED\n//                    `./sdk/copilot`, whose prepare-tools already always emits\n//                    `strict`, so it is immune and must stay out of this list\n//   provider.ts:331  xai                       @ai-sdk/xai     \u2192 NOT listed. It\n//                    forwards `tool.strict` with the same omit-when-null guard, but\n//                    its prepare-tools runs every tool schema through\n//                    `removeAdditionalPropertiesFalse` (xai/dist:319). Strict mode\n//                    REQUIRES `additionalProperties: false`, so a strict-by-default\n//                    xAI would reject every tool call the SDK makes. It therefore\n//                    cannot be strict by default, and forcing the field here would\n//                    assert a constraint xAI has not been shown to honour.\n//\n// Everything else is left alone on purpose: `@ai-sdk/anthropic` warns (\"strict mode\n// is not supported by this provider\") for any non-null `strict`, so a blanket\n// default would spam warnings on every Anthropic request.\n//\n// An explicit per-tool `strict` is preserved, so a tool that has been made\n// strict-compatible can still opt in.\n//\n// Azure's `useCompletionUrls` branch sends the same tools to Chat Completions\n// instead, where the field lands as `function.strict: false` \u2014 a documented"
-  },
-  {
-   "path": "packages/cli/src/plugin/xai.ts",
-   "start": 511,
-   "end": 534,
-   "code": "        // provider onto one HTTP call so we don't replay a rotating refresh_token.\n        let refreshPromise: Promise<RefreshResult> | undefined\n\n        return {\n          // Dummy bearer keeps the AI SDK from bailing on \"missing apiKey\"; the\n          // real OAuth token is injected by the fetch override below.\n          // We intentionally do NOT set baseURL \u2014 @ai-sdk/xai already defaults\n          // to https://api.x.ai/v1 and overriding here would silently route\n          // around a user-configured gateway.\n          apiKey: OAUTH_DUMMY_KEY,\n          async fetch(requestInput: RequestInfo | URL, init?: RequestInit) {\n            let currentAuth = await getAuth()\n            // Auth can flip from oauth to api mid-session (user re-runs\n            // /connect with a pasted key). When that happens, pass the\n            // request through untouched so the AI SDK's own apiKey-based\n            // Authorization header reaches xAI unmodified.\n            if (currentAuth.type !== \"oauth\") return fetch(requestInput, init)\n\n            // Refresh either when the stored expires timestamp is within the\n            // skew window, or \u2014 for JWT access tokens \u2014 when the JWT exp\n            // claim itself is. The stored expires field is best-effort\n            // (xAI doesn't always return expires_in) so the JWT check is the\n            // load-bearing one for tokens that lack a fresh stored deadline.\n            const expiresSoon ="
   }
  ],
  "files": [
@@ -96,6 +96,18 @@
    ],
    "features": [
     "mcp",
+    "structured_output"
+   ]
+  },
+  {
+   "path": "packages/cli/src/plugin/xai.ts",
+   "kind": "source",
+   "lang": "TypeScript",
+   "lines": 670,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
     "structured_output"
    ]
   },
@@ -135,18 +147,6 @@
    ]
   },
   {
-   "path": "packages/cli/src/plugin/xai.ts",
-   "kind": "source",
-   "lang": "TypeScript",
-   "lines": 670,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "structured_output"
-   ]
-  },
-  {
    "path": "packages/cli/test/preload.ts",
    "kind": "test",
    "lang": "TypeScript",
@@ -180,6 +180,19 @@
    ]
   },
   {
+   "path": "packages/cli/test/provider/refresh-boundaries.test.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 290,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "mcp",
+    "streaming"
+   ]
+  },
+  {
    "path": "packages/cli/test/provider/strict-schema-wire.test.ts",
    "kind": "test",
    "lang": "TypeScript",
@@ -195,19 +208,6 @@
     "openai_compatible",
     "structured_output",
     "tool_calling"
-   ]
-  },
-  {
-   "path": "packages/cli/test/provider/refresh-boundaries.test.ts",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 290,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "mcp",
-    "streaming"
    ]
   }
  ]

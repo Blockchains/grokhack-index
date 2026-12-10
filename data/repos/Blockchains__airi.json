@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T14:28:02Z",
  "description": "\ud83d\udc96\ud83e\uddf8 Self hosted, you-owned Grok Companion, a container of souls of waifu, cyber livings to bring them into our worlds, wishing to achieve Neuro-sama's altitude. Capable of realtime voice chat, Minecraft, Factorio playing. Web / macOS / Windows supported.",
  "commit": "7684415927147a8f64bb442ff0069c33816efedd",
- "indexed_at": "2026-12-09T15:34:54Z",
+ "indexed_at": "2026-12-10T17:20:21Z",
  "status": "ok",
- "clone_kb": 960356,
- "seconds": 62.9,
+ "clone_kb": 960352,
+ "seconds": 34.1,
  "files_scanned": 5029,
  "languages": {
   "TypeScript": 2728,
@@ -24,8 +24,8 @@
  },
  "grok_files": 6,
  "grok_files_by_kind": {
-  "test": 2,
   "source": 1,
+  "test": 2,
   "doc": 3
  },
  "hosts": {
@@ -60,18 +60,15 @@
  ],
  "files": [
   {
-   "path": "packages/stage-ui/src/components/scenarios/dialogs/onboarding/onboarding.browser.test.ts",
-   "kind": "test",
+   "path": "packages/provider-inference/src/providers/cloud/xai/index.ts",
+   "kind": "source",
    "lang": "TypeScript",
-   "lines": 205,
+   "lines": 53,
    "endpoints": [],
-   "models": [
-    "grok-4.5",
-    "grok-4.6"
-   ],
+   "models": [],
    "env": [],
    "features": [
-    "structured_output"
+    "openai_compatible"
    ]
   },
   {
@@ -90,15 +87,18 @@
    ]
   },
   {
-   "path": "packages/provider-inference/src/providers/cloud/xai/index.ts",
-   "kind": "source",
+   "path": "packages/stage-ui/src/components/scenarios/dialogs/onboarding/onboarding.browser.test.ts",
+   "kind": "test",
    "lang": "TypeScript",
-   "lines": 53,
+   "lines": 205,
    "endpoints": [],
-   "models": [],
+   "models": [
+    "grok-4.5",
+    "grok-4.6"
+   ],
    "env": [],
    "features": [
-    "openai_compatible"
+    "structured_output"
    ]
   },
   {
