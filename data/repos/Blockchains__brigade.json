@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-03T08:46:07Z",
  "description": "Brigade \u2014 Your personal intelligence, built enterprise-grade",
  "commit": "4c2a18fba9a7224fbddd07557ad3933866f60495",
- "indexed_at": "2026-12-10T17:21:02Z",
+ "indexed_at": "2026-12-11T18:47:18Z",
  "status": "ok",
  "clone_kb": 73640,
- "seconds": 3.7,
+ "seconds": 9.6,
  "files_scanned": 1540,
  "languages": {
   "TypeScript": 1399,
@@ -20,20 +20,20 @@
  },
  "grok_files": 8,
  "grok_files_by_kind": {
+  "doc": 1,
   "test": 2,
-  "source": 5,
-  "doc": 1
+  "source": 5
  },
  "hosts": {
   "api.x.ai": 4
  },
  "endpoints": {
   "/v1/models": 2,
+  "/v1/audio/speech": 1,
   "/v1/files": 1,
   "/v1/videos": 1,
   "/v1/videos/generations": 1,
-  "/v1/audio/transcriptions": 1,
-  "/v1/audio/speech": 1
+  "/v1/audio/transcriptions": 1
  },
  "models": {
   "grok-code": 1,
@@ -54,6 +54,12 @@
  "packages": [],
  "snippets": [
   {
+   "path": "src/agents/tools/generate-speech-tool.ts",
+   "start": 392,
+   "end": 415,
+   "code": "\tfetchFn: typeof fetch;\n\tapiKey: string;\n\tvoice: string;\n\ttext: string;\n\tsignal?: AbortSignal;\n}): Promise<{ bytes: Buffer; extension: string }> {\n\tconst res = await p.fetchFn(\"https://api.x.ai/v1/tts\", {\n\t\tmethod: \"POST\",\n\t\theaders: { Authorization: `Bearer ${p.apiKey}`, \"Content-Type\": \"application/json\" },\n\t\tbody: JSON.stringify({ text: p.text, voice_id: p.voice, language: \"en\" }),\n\t\tsignal: withTimeout(p.signal, REQUEST_TIMEOUT_MS),\n\t});\n\tif (!res.ok) throw new Error(`HTTP ${res.status} ${(await safeText(res)).slice(0, 200)}`);\n\treturn { bytes: Buffer.from(await res.arrayBuffer()), extension: \"mp3\" };\n}\n\n/** Wrap raw 16-bit mono little-endian PCM in a minimal WAV (RIFF) container. */\nexport function wrapPcmAsWav(pcm: Buffer, sampleRate: number, channels = 1, bitsPerSample = 16): Buffer {\n\tconst byteRate = (sampleRate * channels * bitsPerSample) / 8;\n\tconst blockAlign = (channels * bitsPerSample) / 8;\n\tconst header = Buffer.alloc(44);\n\theader.write(\"RIFF\", 0);\n\theader.writeUInt32LE(36 + pcm.length, 4);\n\theader.write(\"WAVE\", 8);"
+  },
+  {
    "path": "src/agents/tools/generate-video-tool.ts",
    "start": 491,
    "end": 514,
@@ -64,12 +70,6 @@
    "start": 469,
    "end": 492,
    "code": "\tlanguage?: string;\n\tsignal?: AbortSignal;\n}): Promise<string> {\n\tconst fd = new FormData();\n\tfd.append(\"file\", new Blob([p.audio.bytes], { type: p.audio.mime }), `audio.${p.audio.extension}`);\n\tif (p.language) fd.append(\"language\", p.language);\n\tconst res = await p.fetchFn(\"https://api.x.ai/v1/stt\", {\n\t\tmethod: \"POST\",\n\t\theaders: { Authorization: `Bearer ${p.apiKey}` },\n\t\tbody: fd,\n\t\tsignal: withTimeout(p.signal, REQUEST_TIMEOUT_MS),\n\t});\n\tif (!res.ok) throw new Error(`HTTP ${res.status} ${(await safeText(res)).slice(0, 200)}`);\n\tconst body = (await res.json()) as { text?: string };\n\treturn body.text ?? \"\";\n}\n\n/** ElevenLabs `/v1/speech-to-text` \u2014 multipart `{ file, model_id }`, `xi-api-key`; response `{text}`. */\nasync function transcribeElevenLabs(p: {\n\tfetchFn: typeof fetch;\n\tapiKey: string;\n\tmodel: string;\n\taudio: TranscribeSource;\n\tsignal?: AbortSignal;"
-  },
-  {
-   "path": "src/agents/tools/generate-speech-tool.ts",
-   "start": 392,
-   "end": 415,
-   "code": "\tfetchFn: typeof fetch;\n\tapiKey: string;\n\tvoice: string;\n\ttext: string;\n\tsignal?: AbortSignal;\n}): Promise<{ bytes: Buffer; extension: string }> {\n\tconst res = await p.fetchFn(\"https://api.x.ai/v1/tts\", {\n\t\tmethod: \"POST\",\n\t\theaders: { Authorization: `Bearer ${p.apiKey}`, \"Content-Type\": \"application/json\" },\n\t\tbody: JSON.stringify({ text: p.text, voice_id: p.voice, language: \"en\" }),\n\t\tsignal: withTimeout(p.signal, REQUEST_TIMEOUT_MS),\n\t});\n\tif (!res.ok) throw new Error(`HTTP ${res.status} ${(await safeText(res)).slice(0, 200)}`);\n\treturn { bytes: Buffer.from(await res.arrayBuffer()), extension: \"mp3\" };\n}\n\n/** Wrap raw 16-bit mono little-endian PCM in a minimal WAV (RIFF) container. */\nexport function wrapPcmAsWav(pcm: Buffer, sampleRate: number, channels = 1, bitsPerSample = 16): Buffer {\n\tconst byteRate = (sampleRate * channels * bitsPerSample) / 8;\n\tconst blockAlign = (channels * bitsPerSample) / 8;\n\tconst header = Buffer.alloc(44);\n\theader.write(\"RIFF\", 0);\n\theader.writeUInt32LE(36 + pcm.length, 4);\n\theader.write(\"WAVE\", 8);"
   },
   {
    "path": "src/providers/validate-key.ts",
@@ -86,6 +86,18 @@
  ],
  "files": [
   {
+   "path": "skills/summarize/SKILL.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 87,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": []
+  },
+  {
    "path": "src/agents/github-copilot-routing.test.ts",
    "kind": "test",
    "lang": "TypeScript",
@@ -98,6 +110,22 @@
    "features": [
     "anthropic_compatible",
     "streaming"
+   ]
+  },
+  {
+   "path": "src/agents/tools/generate-speech-tool.ts",
+   "kind": "source",
+   "lang": "TypeScript",
+   "lines": 485,
+   "endpoints": [
+    "/v1/audio/speech"
+   ],
+   "models": [],
+   "env": [],
+   "features": [
+    "openai_compatible",
+    "structured_output",
+    "voice_realtime"
    ]
   },
   {
@@ -136,19 +164,17 @@
    ]
   },
   {
-   "path": "src/agents/tools/generate-speech-tool.ts",
-   "kind": "source",
+   "path": "src/providers/catalog.test.ts",
+   "kind": "test",
    "lang": "TypeScript",
-   "lines": 485,
-   "endpoints": [
-    "/v1/audio/speech"
-   ],
+   "lines": 159,
+   "endpoints": [],
    "models": [],
-   "env": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
    "features": [
-    "openai_compatible",
-    "structured_output",
-    "voice_realtime"
+    "anthropic_compatible"
    ]
   },
   {
@@ -180,32 +206,6 @@
    "features": [
     "anthropic_compatible"
    ]
-  },
-  {
-   "path": "src/providers/catalog.test.ts",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 159,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "skills/summarize/SKILL.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 87,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": []
   }
  ]
 }

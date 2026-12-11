@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T13:35:33Z",
  "description": "DeepTutor: Lifelong Personalized Tutoring. https://deeptutor.info/.",
  "commit": "f07029cfcf2c8dfccdb671cdfc343db8334f5741",
- "indexed_at": "2026-12-10T17:21:01Z",
+ "indexed_at": "2026-12-11T18:47:07Z",
  "status": "ok",
  "clone_kb": 101648,
- "seconds": 17.8,
+ "seconds": 18.2,
  "files_scanned": 3423,
  "languages": {
   "Python": 1817,
@@ -41,6 +41,21 @@
  "snippets": [],
  "files": [
   {
+   "path": "web/tests/provider-registry-workflow.spec.tsx",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 465,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "embeddings",
+    "openai_compatible",
+    "structured_output",
+    "voice_realtime"
+   ]
+  },
+  {
    "path": "tests/services/llm/test_context_window.py",
    "kind": "test",
    "lang": "Python",
@@ -65,21 +80,6 @@
    "env": [],
    "features": [
     "embeddings"
-   ]
-  },
-  {
-   "path": "web/tests/provider-registry-workflow.spec.tsx",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 465,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "embeddings",
-    "openai_compatible",
-    "structured_output",
-    "voice_realtime"
    ]
   }
  ]

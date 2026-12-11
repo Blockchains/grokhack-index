@@ -8,10 +8,10 @@
  "pushed_at": "2026-09-30T20:24:12Z",
  "description": "Make bilingual epub books Using AI translate",
  "commit": "e1027a4823e98f668ef950740b6f805ec30bd3b2",
- "indexed_at": "2026-12-10T17:21:04Z",
+ "indexed_at": "2026-12-11T18:47:20Z",
  "status": "ok",
  "clone_kb": 12832,
- "seconds": 1.8,
+ "seconds": 2.3,
  "files_scanned": 280,
  "languages": {
   "Python": 177,
@@ -21,8 +21,8 @@
  "grok_files_by_kind": {
   "doc": 13,
   "config": 2,
-  "test": 3,
-  "source": 4
+  "source": 4,
+  "test": 3
  },
  "hosts": {
   "api.x.ai": 8
@@ -83,25 +83,6 @@
  ],
  "files": [
   {
-   "path": "README.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 866,
-   "endpoints": [],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [
-    "BBM_XAI_API_KEY",
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "mcp",
-    "reasoning"
-   ]
-  },
-  {
    "path": "README-CN.md",
    "kind": "doc",
    "lang": null,
@@ -121,88 +102,29 @@
    ]
   },
   {
+   "path": "README.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 866,
+   "endpoints": [],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [
+    "BBM_XAI_API_KEY",
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible",
+    "mcp",
+    "reasoning"
+   ]
+  },
+  {
    "path": "bbm_providers.example.json",
    "kind": "config",
    "lang": null,
    "lines": 95,
-   "endpoints": [],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [
-    "BBM_XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": ".agents/skills/bbm-plan/assets/bbm_providers.example.json",
-   "kind": "config",
-   "lang": null,
-   "lines": 95,
-   "endpoints": [],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [
-    "BBM_XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": ".agents/skills/bbm-plan/references/providers.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 256,
-   "endpoints": [
-    "/v1/chat/completions",
-    "/v1/messages",
-    "/v1/models"
-   ],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "structured_output"
-   ]
-  },
-  {
-   "path": "tests/test_structured_classify.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 901,
-   "endpoints": [
-    "/v1/messages"
-   ],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "structured_output"
-   ]
-  },
-  {
-   "path": "tests/test_legacy_cli.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 485,
-   "endpoints": [],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "tests/test_cli.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 2192,
    "endpoints": [],
    "models": [
     "grok-4.3"
@@ -274,10 +196,59 @@
    "features": []
   },
   {
-   "path": "docs/en/migration.md",
+   "path": ".agents/skills/bbm-plan/assets/bbm_providers.example.json",
+   "kind": "config",
+   "lang": null,
+   "lines": 95,
+   "endpoints": [],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [
+    "BBM_XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": ".agents/skills/bbm-plan/references/providers.md",
    "kind": "doc",
    "lang": null,
-   "lines": 54,
+   "lines": 256,
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/messages",
+    "/v1/models"
+   ],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "structured_output"
+   ]
+  },
+  {
+   "path": "tests/test_cli.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 2192,
+   "endpoints": [],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [
+    "BBM_XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "tests/test_legacy_cli.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 485,
    "endpoints": [],
    "models": [
     "grok-4.3"
@@ -288,25 +259,25 @@
    ]
   },
   {
-   "path": "docs/en/env_settings.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 75,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "BBM_XAI_API_KEY",
-    "XAI_API_KEY"
+   "path": "tests/test_structured_classify.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 901,
+   "endpoints": [
+    "/v1/messages"
    ],
+   "models": [],
+   "env": [],
    "features": [
-    "anthropic_compatible"
+    "anthropic_compatible",
+    "structured_output"
    ]
   },
   {
-   "path": "docs/en/cmd.md",
+   "path": "docs/zh/cmd.md",
    "kind": "doc",
    "lang": null,
-   "lines": 226,
+   "lines": 214,
    "endpoints": [
     "/v1/chat/completions"
    ],
@@ -315,12 +286,26 @@
     "BBM_XAI_API_KEY"
    ],
    "features": [
-    "anthropic_compatible",
-    "structured_output"
+    "anthropic_compatible"
    ]
   },
   {
-   "path": "docs/en/llm-args.md",
+   "path": "docs/zh/model_lang.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 139,
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/messages"
+   ],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "docs/zh/llm-args.md",
    "kind": "doc",
    "lang": null,
    "lines": 250,
@@ -335,23 +320,7 @@
    ],
    "features": [
     "anthropic_compatible",
-    "reasoning",
-    "voice_realtime"
-   ]
-  },
-  {
-   "path": "docs/en/model_lang.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 215,
-   "endpoints": [
-    "/v1/chat/completions",
-    "/v1/messages"
-   ],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
+    "reasoning"
    ]
   },
   {
@@ -384,10 +353,10 @@
    ]
   },
   {
-   "path": "docs/zh/cmd.md",
+   "path": "docs/en/cmd.md",
    "kind": "doc",
    "lang": null,
-   "lines": 214,
+   "lines": 226,
    "endpoints": [
     "/v1/chat/completions"
    ],
@@ -396,11 +365,27 @@
     "BBM_XAI_API_KEY"
    ],
    "features": [
+    "anthropic_compatible",
+    "structured_output"
+   ]
+  },
+  {
+   "path": "docs/en/model_lang.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 215,
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/messages"
+   ],
+   "models": [],
+   "env": [],
+   "features": [
     "anthropic_compatible"
    ]
   },
   {
-   "path": "docs/zh/llm-args.md",
+   "path": "docs/en/llm-args.md",
    "kind": "doc",
    "lang": null,
    "lines": 250,
@@ -415,20 +400,35 @@
    ],
    "features": [
     "anthropic_compatible",
-    "reasoning"
+    "reasoning",
+    "voice_realtime"
    ]
   },
   {
-   "path": "docs/zh/model_lang.md",
+   "path": "docs/en/migration.md",
    "kind": "doc",
    "lang": null,
-   "lines": 139,
-   "endpoints": [
-    "/v1/chat/completions",
-    "/v1/messages"
+   "lines": 54,
+   "endpoints": [],
+   "models": [
+    "grok-4.3"
    ],
-   "models": [],
    "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "docs/en/env_settings.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 75,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "BBM_XAI_API_KEY",
+    "XAI_API_KEY"
+   ],
    "features": [
     "anthropic_compatible"
    ]

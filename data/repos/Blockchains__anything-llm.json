@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T01:30:10Z",
  "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
  "commit": "feb04ca0a57cda6d0b3a69c62578f0af44d388fc",
- "indexed_at": "2026-12-10T17:20:02Z",
+ "indexed_at": "2026-12-11T18:45:53Z",
  "status": "ok",
- "clone_kb": 110032,
- "seconds": 17.6,
+ "clone_kb": 110060,
+ "seconds": 27.4,
  "files_scanned": 1407,
  "languages": {
   "JavaScript": 1261,
@@ -78,14 +78,12 @@
  ],
  "files": [
   {
-   "path": "frontend/src/hooks/useGetProvidersModels.js",
+   "path": "frontend/src/pages/GeneralSettings/LLMPreference/index.jsx",
    "kind": "source",
    "lang": "JavaScript",
-   "lines": 93,
+   "lines": 590,
    "endpoints": [],
-   "models": [
-    "grok-beta"
-   ],
+   "models": [],
    "env": [],
    "features": [
     "anthropic_compatible"
@@ -104,34 +102,17 @@
    ]
   },
   {
-   "path": "frontend/src/pages/GeneralSettings/LLMPreference/index.jsx",
+   "path": "frontend/src/hooks/useGetProvidersModels.js",
    "kind": "source",
    "lang": "JavaScript",
-   "lines": 590,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "docker/.env.example",
-   "kind": "config",
-   "lang": null,
-   "lines": 584,
+   "lines": 93,
    "endpoints": [],
    "models": [
     "grok-beta"
    ],
-   "env": [
-    "XAI_LLM_API_KEY",
-    "XAI_LLM_MODEL_PREF"
-   ],
+   "env": [],
    "features": [
-    "anthropic_compatible",
-    "embeddings",
-    "mcp"
+    "anthropic_compatible"
    ]
   },
   {
@@ -259,6 +240,25 @@
     "embeddings",
     "openai_compatible",
     "voice_realtime"
+   ]
+  },
+  {
+   "path": "docker/.env.example",
+   "kind": "config",
+   "lang": null,
+   "lines": 584,
+   "endpoints": [],
+   "models": [
+    "grok-beta"
+   ],
+   "env": [
+    "XAI_LLM_API_KEY",
+    "XAI_LLM_MODEL_PREF"
+   ],
+   "features": [
+    "anthropic_compatible",
+    "embeddings",
+    "mcp"
    ]
   }
  ]

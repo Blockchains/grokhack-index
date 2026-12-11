@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T04:50:46Z",
  "description": "AI desktop app for chat, RAG, Skills, MCP tools, and agents. Support multiple LLMs (Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM, Gemini, OpenRouter)",
  "commit": "6b4d6683182b1665fbad750010332d39e47dd761",
- "indexed_at": "2026-12-10T17:16:21Z",
+ "indexed_at": "2026-12-11T18:40:29Z",
  "status": "ok",
  "clone_kb": 70808,
- "seconds": 7.5,
+ "seconds": 11.2,
  "files_scanned": 721,
  "languages": {
   "Kotlin": 683

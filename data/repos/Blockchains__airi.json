@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T14:28:02Z",
  "description": "\ud83d\udc96\ud83e\uddf8 Self hosted, you-owned Grok Companion, a container of souls of waifu, cyber livings to bring them into our worlds, wishing to achieve Neuro-sama's altitude. Capable of realtime voice chat, Minecraft, Factorio playing. Web / macOS / Windows supported.",
  "commit": "7684415927147a8f64bb442ff0069c33816efedd",
- "indexed_at": "2026-12-10T17:20:21Z",
+ "indexed_at": "2026-12-11T18:46:20Z",
  "status": "ok",
  "clone_kb": 960352,
- "seconds": 34.1,
+ "seconds": 54.9,
  "files_scanned": 5029,
  "languages": {
   "TypeScript": 2728,
@@ -24,8 +24,8 @@
  },
  "grok_files": 6,
  "grok_files_by_kind": {
-  "source": 1,
   "test": 2,
+  "source": 1,
   "doc": 3
  },
  "hosts": {
@@ -60,18 +60,6 @@
  ],
  "files": [
   {
-   "path": "packages/provider-inference/src/providers/cloud/xai/index.ts",
-   "kind": "source",
-   "lang": "TypeScript",
-   "lines": 53,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "openai_compatible"
-   ]
-  },
-  {
    "path": "packages/stage-ui/src/stores/providers/onboarding-save.browser.test.ts",
    "kind": "test",
    "lang": "TypeScript",
@@ -102,6 +90,18 @@
    ]
   },
   {
+   "path": "packages/provider-inference/src/providers/cloud/xai/index.ts",
+   "kind": "source",
+   "lang": "TypeScript",
+   "lines": 53,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "openai_compatible"
+   ]
+  },
+  {
    "path": "docs/content/zh-Hans/docs/manual/config/providers/consciousness/xai.md",
    "kind": "doc",
    "lang": null,
@@ -112,7 +112,7 @@
    "features": []
   },
   {
-   "path": "docs/content/ko/docs/manual/config/providers/consciousness/xai.md",
+   "path": "docs/content/en/docs/manual/config/providers/consciousness/xai.md",
    "kind": "doc",
    "lang": null,
    "lines": 35,
@@ -122,7 +122,7 @@
    "features": []
   },
   {
-   "path": "docs/content/en/docs/manual/config/providers/consciousness/xai.md",
+   "path": "docs/content/ko/docs/manual/config/providers/consciousness/xai.md",
    "kind": "doc",
    "lang": null,
    "lines": 35,

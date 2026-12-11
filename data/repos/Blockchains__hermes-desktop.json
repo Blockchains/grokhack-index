@@ -8,10 +8,10 @@
  "pushed_at": "2026-09-24T14:32:35Z",
  "description": "Desktop Companion for Hermes Agent",
  "commit": "2ed89070bc6c9e8231a37bb55df8a7722a3776b8",
- "indexed_at": "2026-12-10T17:20:08Z",
+ "indexed_at": "2026-12-11T18:46:01Z",
  "status": "ok",
  "clone_kb": 52172,
- "seconds": 5.8,
+ "seconds": 8.7,
  "files_scanned": 914,
  "languages": {
   "TypeScript": 794,
@@ -67,22 +67,24 @@
  ],
  "files": [
   {
-   "path": "tests/office-env.test.ts",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 285,
-   "endpoints": [],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [],
-   "features": []
-  },
-  {
    "path": "tests/constants.test.ts",
    "kind": "test",
    "lang": "TypeScript",
    "lines": 371,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "tests/install-gate-providers.test.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 108,
    "endpoints": [],
    "models": [],
    "env": [
@@ -107,32 +109,16 @@
    "features": []
   },
   {
-   "path": "tests/install-gate-providers.test.ts",
+   "path": "tests/office-env.test.ts",
    "kind": "test",
    "lang": "TypeScript",
-   "lines": 108,
+   "lines": 285,
    "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
+   "models": [
+    "grok-4.3"
    ],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "src/main/config-health.ts",
-   "kind": "source",
-   "lang": "TypeScript",
-   "lines": 1093,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "structured_output"
-   ]
+   "env": [],
+   "features": []
   },
   {
    "path": "src/main/default-models.ts",
@@ -166,6 +152,20 @@
    "features": [
     "anthropic_compatible",
     "reasoning",
+    "structured_output"
+   ]
+  },
+  {
+   "path": "src/main/config-health.ts",
+   "kind": "source",
+   "lang": "TypeScript",
+   "lines": 1093,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
     "structured_output"
    ]
   },

@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T03:02:02Z",
  "description": null,
  "commit": "c54597913f9c73dd0b2eda883daf7d6f725f3339",
- "indexed_at": "2026-12-10T17:20:55Z",
+ "indexed_at": "2026-12-11T18:47:11Z",
  "status": "ok",
  "clone_kb": 17808,
- "seconds": 5.9,
+ "seconds": 5.4,
  "files_scanned": 810,
  "languages": {
   "Python": 431,
@@ -21,8 +21,8 @@
  },
  "grok_files": 4,
  "grok_files_by_kind": {
-  "test": 1,
-  "source": 3
+  "source": 3,
+  "test": 1
  },
  "hosts": {
   "api.x.ai": 2
@@ -58,25 +58,6 @@
   }
  ],
  "files": [
-  {
-   "path": "tests/test_providers.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 624,
-   "endpoints": [
-    "/v1/chat/completions",
-    "/v1/responses"
-   ],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [],
-   "features": [
-    "reasoning",
-    "streaming",
-    "tool_calling"
-   ]
-  },
   {
    "path": "coworker/server/manager.py",
    "kind": "source",
@@ -130,6 +111,25 @@
    "env": [],
    "features": [
     "anthropic_compatible",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "tests/test_providers.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 624,
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/responses"
+   ],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [],
+   "features": [
+    "reasoning",
+    "streaming",
     "tool_calling"
    ]
   }

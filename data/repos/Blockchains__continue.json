@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T09:28:06Z",
  "description": "open-source coding agent",
  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
- "indexed_at": "2026-12-10T17:19:00Z",
+ "indexed_at": "2026-12-11T18:44:14Z",
  "status": "ok",
- "clone_kb": 471232,
- "seconds": 14.2,
+ "clone_kb": 471228,
+ "seconds": 25.9,
  "files_scanned": 2466,
  "languages": {
   "TypeScript": 1758,
@@ -21,7 +21,7 @@
   "Rust": 10,
   "Java": 4,
   "PHP": 2,
-  "Ruby": 1
+  "C#": 1
  },
  "grok_files": 20,
  "grok_files_by_kind": {
@@ -88,16 +88,16 @@
    "code": "import { createAnthropic } from \"@ai-sdk/anthropic\";\nimport { createGoogleGenerativeAI } from \"@ai-sdk/google\";\nimport { createDeepSeek } from \"@ai-sdk/deepseek\";\nimport { createOpenAI } from \"@ai-sdk/openai\";\nimport { createXai } from \"@ai-sdk/xai\";\nimport {\n  ChatCompletion,\n  ChatCompletionChunk,\n  ChatCompletionCreateParamsNonStreaming,\n  ChatCompletionCreateParamsStreaming,\n  Completion,\n  CompletionCreateParamsNonStreaming,\n  CompletionCreateParamsStreaming,\n  CreateEmbeddingResponse,\n  EmbeddingCreateParams,\n  Model,\n} from \"openai/resources/index\";\nimport { AiSdkConfig } from \"../types.js\";\nimport { customFetch, embedding } from \"../util.js\";\nimport {\n  BaseLlmApi,\n  CreateRerankResponse,"
   },
   {
-   "path": "core/llm/llms/OpenAI-compatible-core.vitest.ts",
-   "start": 230,
-   "end": 253,
-   "code": "  providerName: \"openrouter\",\n  defaultApiBase: \"https://openrouter.ai/api/v1/\",\n});\n\ncreateOpenAISubclassTests(xAI, {\n  providerName: \"xAI\",\n  defaultApiBase: \"https://api.x.ai/v1/\",\n  modelConversions: {\n    \"grok-beta\": \"grok-beta\",\n  },\n  modelConversionContent: \"hello\",\n});\n\ncreateOpenAISubclassTests(Mistral, {\n  providerName: \"mistral\",\n  defaultApiBase: \"https://api.mistral.ai/v1/\",\n  modelConversions: {\n    \"mistral-7b\": \"mistral-7b\",\n    \"mistral-8x7b\": \"open-mixtral-8x7b\",\n  },\n  modelConversionContent: \"hello\",\n});\n\ncreateOpenAISubclassTests(LMStudio, {"
-  },
-  {
    "path": "core/llm/llms/OpenAI-compatible.vitest.ts",
    "start": 281,
    "end": 304,
    "code": "  providerName: \"openrouter\",\n  defaultApiBase: \"https://openrouter.ai/api/v1/\",\n});\n\ncreateOpenAISubclassTests(xAI, {\n  providerName: \"xAI\",\n  defaultApiBase: \"https://api.x.ai/v1/\",\n  modelConversions: {\n    \"grok-beta\": \"grok-beta\",\n  },\n  modelConversionContent: \"hello\",\n});\n\ncreateOpenAISubclassTests(Mistral, {\n  providerName: \"mistral\",\n  defaultApiBase: \"https://api.mistral.ai/v1/\",\n  modelConversions: {\n    \"mistral-7b\": \"mistral-7b\",\n    \"mistral-8x7b\": \"open-mixtral-8x7b\",\n  },\n  modelConversionContent: \"hello\",\n});\n\ncreateOpenAISubclassTests(Mimo, {"
+  },
+  {
+   "path": "core/llm/llms/OpenAI-compatible-core.vitest.ts",
+   "start": 230,
+   "end": 253,
+   "code": "  providerName: \"openrouter\",\n  defaultApiBase: \"https://openrouter.ai/api/v1/\",\n});\n\ncreateOpenAISubclassTests(xAI, {\n  providerName: \"xAI\",\n  defaultApiBase: \"https://api.x.ai/v1/\",\n  modelConversions: {\n    \"grok-beta\": \"grok-beta\",\n  },\n  modelConversionContent: \"hello\",\n});\n\ncreateOpenAISubclassTests(Mistral, {\n  providerName: \"mistral\",\n  defaultApiBase: \"https://api.mistral.ai/v1/\",\n  modelConversions: {\n    \"mistral-7b\": \"mistral-7b\",\n    \"mistral-8x7b\": \"open-mixtral-8x7b\",\n  },\n  modelConversionContent: \"hello\",\n});\n\ncreateOpenAISubclassTests(LMStudio, {"
   },
   {
    "path": "core/llm/llms/xAI.ts",
@@ -132,6 +132,21 @@
     "anthropic_compatible",
     "reasoning",
     "structured_output"
+   ]
+  },
+  {
+   "path": "extensions/vscode/config_schema.json",
+   "kind": "config",
+   "lang": null,
+   "lines": 3541,
+   "endpoints": [],
+   "models": [
+    "grok-beta"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "embeddings"
    ]
   },
   {
@@ -258,6 +273,23 @@
    ]
   },
   {
+   "path": "docs/customize/model-roles/chat.mdx",
+   "kind": "doc",
+   "lang": null,
+   "lines": 238,
+   "endpoints": [],
+   "models": [
+    "grok-4-1-fast-non-reasoning"
+   ],
+   "env": [
+    "YOUR_XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible",
+    "reasoning"
+   ]
+  },
+  {
    "path": "docs/customize/model-providers/more/clawrouter.mdx",
    "kind": "doc",
    "lang": null,
@@ -289,35 +321,18 @@
    "features": []
   },
   {
-   "path": "docs/customize/model-roles/chat.mdx",
-   "kind": "doc",
-   "lang": null,
-   "lines": 238,
+   "path": "core/llm/autodetect.ts",
+   "kind": "source",
+   "lang": "TypeScript",
+   "lines": 537,
    "endpoints": [],
    "models": [
-    "grok-4-1-fast-non-reasoning"
-   ],
-   "env": [
-    "YOUR_XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "reasoning"
-   ]
-  },
-  {
-   "path": "extensions/vscode/config_schema.json",
-   "kind": "config",
-   "lang": null,
-   "lines": 3541,
-   "endpoints": [],
-   "models": [
-    "grok-beta"
+    "grok-4",
+    "grok-code"
    ],
    "env": [],
    "features": [
-    "anthropic_compatible",
-    "embeddings"
+    "anthropic_compatible"
    ]
   },
   {
@@ -333,21 +348,6 @@
    "features": [
     "anthropic_compatible",
     "tool_calling"
-   ]
-  },
-  {
-   "path": "core/llm/autodetect.ts",
-   "kind": "source",
-   "lang": "TypeScript",
-   "lines": 537,
-   "endpoints": [],
-   "models": [
-    "grok-4",
-    "grok-code"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
    ]
   },
   {
@@ -385,25 +385,6 @@
    ]
   },
   {
-   "path": "core/llm/llms/OpenAI-compatible-core.vitest.ts",
-   "kind": "source",
-   "lang": "TypeScript",
-   "lines": 305,
-   "endpoints": [
-    "/v1/chat/completions"
-   ],
-   "models": [
-    "grok-beta"
-   ],
-   "env": [],
-   "features": [
-    "embeddings",
-    "openai_compatible",
-    "streaming",
-    "structured_output"
-   ]
-  },
-  {
    "path": "core/llm/llms/CometAPI.ts",
    "kind": "source",
    "lang": "TypeScript",
@@ -430,6 +411,25 @@
    "endpoints": [
     "/v1/chat/completions",
     "/v1/embeddings"
+   ],
+   "models": [
+    "grok-beta"
+   ],
+   "env": [],
+   "features": [
+    "embeddings",
+    "openai_compatible",
+    "streaming",
+    "structured_output"
+   ]
+  },
+  {
+   "path": "core/llm/llms/OpenAI-compatible-core.vitest.ts",
+   "kind": "source",
+   "lang": "TypeScript",
+   "lines": 305,
+   "endpoints": [
+    "/v1/chat/completions"
    ],
    "models": [
     "grok-beta"

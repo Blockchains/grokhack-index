@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-03T16:28:55Z",
  "description": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio.",
  "commit": "9327439db69021ab4b0e2776729bf3b58fdb5a87",
- "indexed_at": "2026-12-10T17:20:45Z",
+ "indexed_at": "2026-12-11T18:46:57Z",
  "status": "ok",
  "clone_kb": 166212,
- "seconds": 10.6,
+ "seconds": 11.0,
  "files_scanned": 1887,
  "languages": {
   "Python": 539,
@@ -91,20 +91,6 @@
    ]
   },
   {
-   "path": "README.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 786,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "voice_realtime"
-   ]
-  },
-  {
    "path": ".env.example",
    "kind": "config",
    "lang": null,
@@ -119,20 +105,17 @@
    ]
   },
   {
-   "path": ".agents/skills/grok-media/SKILL.md",
+   "path": "README.md",
    "kind": "doc",
    "lang": null,
-   "lines": 131,
+   "lines": 786,
    "endpoints": [],
-   "models": [
-    "grok-imagine-image",
-    "grok-imagine-video"
-   ],
+   "models": [],
    "env": [
     "XAI_API_KEY"
    ],
    "features": [
-    "image_generation"
+    "voice_realtime"
    ]
   },
   {
@@ -173,6 +156,23 @@
    "features": [
     "image_generation",
     "vision"
+   ]
+  },
+  {
+   "path": ".agents/skills/grok-media/SKILL.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 131,
+   "endpoints": [],
+   "models": [
+    "grok-imagine-image",
+    "grok-imagine-video"
+   ],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "image_generation"
    ]
   },
   {

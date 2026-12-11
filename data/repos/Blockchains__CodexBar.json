@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T15:56:43Z",
  "description": "Show usage stats for OpenAI Codex and Claude Code, without having to login.",
  "commit": "60c1adbce5c8b1c78dde618878875ddfe4dbac8c",
- "indexed_at": "2026-12-10T17:19:26Z",
+ "indexed_at": "2026-12-11T18:44:50Z",
  "status": "ok",
- "clone_kb": 91868,
- "seconds": 25.6,
+ "clone_kb": 91880,
+ "seconds": 35.6,
  "files_scanned": 3369,
  "languages": {
   "Swift": 2903,
@@ -21,9 +21,9 @@
  },
  "grok_files": 12,
  "grok_files_by_kind": {
-  "source": 1,
+  "test": 9,
   "doc": 2,
-  "test": 9
+  "source": 1
  },
  "hosts": {
   "management-api.x.ai": 4
@@ -52,47 +52,6 @@
   }
  ],
  "files": [
-  {
-   "path": "Sources/CodexBarCore/Resources/Plugins/xai.js",
-   "kind": "source",
-   "lang": "JavaScript",
-   "lines": 113,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_MANAGEMENT_API_KEY",
-    "XAI_TEAM_ID"
-   ],
-   "features": []
-  },
-  {
-   "path": "docs/providers.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 733,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_MANAGEMENT_API_KEY",
-    "XAI_TEAM_ID"
-   ],
-   "features": [
-    "voice_realtime"
-   ]
-  },
-  {
-   "path": "docs/xai.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 92,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_MANAGEMENT_API_KEY",
-    "XAI_TEAM_ID"
-   ],
-   "features": []
-  },
   {
    "path": "Tests/CodexBarTests/UsageStoreWidgetSnapshotTests.swift",
    "kind": "test",
@@ -134,18 +93,6 @@
    ]
   },
   {
-   "path": "Tests/CodexBarTests/GrokTokenSnapshotProjectionTests.swift",
-   "kind": "test",
-   "lang": "Swift",
-   "lines": 209,
-   "endpoints": [],
-   "models": [
-    "grok-4.6"
-   ],
-   "env": [],
-   "features": []
-  },
-  {
    "path": "Tests/CodexBarTests/XAIProviderTests.swift",
    "kind": "test",
    "lang": "Swift",
@@ -159,13 +106,13 @@
    "features": []
   },
   {
-   "path": "Tests/CodexBarTests/MenuCardAntigravityTests.swift",
+   "path": "Tests/CodexBarTests/GrokLocalSessionScannerTests.swift",
    "kind": "test",
    "lang": "Swift",
-   "lines": 742,
+   "lines": 248,
    "endpoints": [],
    "models": [
-    "grok-5h"
+    "grok-4.6"
    ],
    "env": [],
    "features": []
@@ -183,10 +130,22 @@
    "features": []
   },
   {
-   "path": "Tests/CodexBarTests/GrokLocalSessionScannerTests.swift",
+   "path": "Tests/CodexBarTests/MenuCardAntigravityTests.swift",
    "kind": "test",
    "lang": "Swift",
-   "lines": 248,
+   "lines": 742,
+   "endpoints": [],
+   "models": [
+    "grok-5h"
+   ],
+   "env": [],
+   "features": []
+  },
+  {
+   "path": "Tests/CodexBarTests/GrokTokenSnapshotProjectionTests.swift",
+   "kind": "test",
+   "lang": "Swift",
+   "lines": 209,
    "endpoints": [],
    "models": [
     "grok-4.6"
@@ -204,6 +163,47 @@
     "grok-code-fast-1"
    ],
    "env": [],
+   "features": []
+  },
+  {
+   "path": "docs/xai.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 92,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_MANAGEMENT_API_KEY",
+    "XAI_TEAM_ID"
+   ],
+   "features": []
+  },
+  {
+   "path": "docs/providers.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 733,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_MANAGEMENT_API_KEY",
+    "XAI_TEAM_ID"
+   ],
+   "features": [
+    "voice_realtime"
+   ]
+  },
+  {
+   "path": "Sources/CodexBarCore/Resources/Plugins/xai.js",
+   "kind": "source",
+   "lang": "JavaScript",
+   "lines": 113,
+   "endpoints": [],
+   "models": [],
+   "env": [
+    "XAI_MANAGEMENT_API_KEY",
+    "XAI_TEAM_ID"
+   ],
    "features": []
   }
  ]
