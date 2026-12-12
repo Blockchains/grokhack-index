@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-03T11:46:21Z",
  "description": "MiMo Code: Where Models and Agents Co-Evolve",
  "commit": "6babeb0b98f9b4818bddf04a4331edfee04dbf85",
- "indexed_at": "2026-12-11T18:45:05Z",
+ "indexed_at": "2026-12-12T17:21:19Z",
  "status": "ok",
  "clone_kb": 38876,
- "seconds": 15.3,
+ "seconds": 12.1,
  "files_scanned": 1925,
  "languages": {
   "TypeScript": 1347,
