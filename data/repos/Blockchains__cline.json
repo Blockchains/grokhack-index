@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-03T03:04:24Z",
  "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
  "commit": "39ff2359f7e08231281539696e48a166ce49270c",
- "indexed_at": "2026-12-14T18:01:50Z",
+ "indexed_at": "2026-12-15T22:08:31Z",
  "status": "ok",
  "clone_kb": 122696,
- "seconds": 7.3,
+ "seconds": 9.7,
  "files_scanned": 3823,
  "languages": {
   "TypeScript": 3236,
