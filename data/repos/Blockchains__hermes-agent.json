@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T15:26:47Z",
  "description": "The agent that grows with you",
  "commit": "343500b3547e12530457c2fda60ec687e25118b4",
- "indexed_at": "2026-12-16T13:47:25Z",
+ "indexed_at": "2026-12-17T08:53:12Z",
  "status": "ok",
- "clone_kb": 331276,
- "seconds": 164.4,
+ "clone_kb": 331280,
+ "seconds": 134.2,
  "files_scanned": 15066,
  "languages": {
   "Python": 8037,

@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T14:28:02Z",
  "description": "\ud83d\udc96\ud83e\uddf8 Self hosted, you-owned Grok Companion, a container of souls of waifu, cyber livings to bring them into our worlds, wishing to achieve Neuro-sama's altitude. Capable of realtime voice chat, Minecraft, Factorio playing. Web / macOS / Windows supported.",
  "commit": "7684415927147a8f64bb442ff0069c33816efedd",
- "indexed_at": "2026-12-16T13:50:39Z",
+ "indexed_at": "2026-12-17T08:55:51Z",
  "status": "ok",
  "clone_kb": 960356,
- "seconds": 57.5,
+ "seconds": 43.7,
  "files_scanned": 5029,
  "languages": {
   "TypeScript": 2728,
