@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T08:39:08Z",
+ "generated_at": "2026-12-20T08:49:39Z",
  "repos_listed": 99,
  "repos_indexed_ok": 99,
  "repos_failed": [],
@@ -135,5 +135,5 @@
   "VERTEX_XAI_MODELS": 1,
   "MAXAI_DEFAULT_CONTEXT": 1
  },
- "run_seconds": 464.3
+ "run_seconds": 389.9
 }

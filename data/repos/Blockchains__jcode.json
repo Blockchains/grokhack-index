@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T05:31:28Z",
  "description": "High performance coding agent harness written in rust",
  "commit": "77f4f9d50bb41ae849da9ffaab7ea25e7815e096",
- "indexed_at": "2026-12-19T08:36:36Z",
+ "indexed_at": "2026-12-20T08:47:38Z",
  "status": "ok",
  "clone_kb": 371476,
- "seconds": 26.7,
+ "seconds": 19.4,
  "files_scanned": 1955,
  "languages": {
   "Rust": 1319,

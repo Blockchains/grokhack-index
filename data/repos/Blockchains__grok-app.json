@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T14:00:31Z",
  "description": "Open-source Grok App \u2014 desktop workbench (GUI) for the local Grok Build CLI: sessions, projects, media, automations. Tauri 2.",
  "commit": "453eb857940bc3f264b037dff74572fe67267d0e",
- "indexed_at": "2026-12-19T08:37:19Z",
+ "indexed_at": "2026-12-20T08:48:05Z",
  "status": "ok",
  "clone_kb": 70228,
- "seconds": 14.8,
+ "seconds": 19.0,
  "files_scanned": 2692,
  "languages": {
   "TypeScript": 2095,
