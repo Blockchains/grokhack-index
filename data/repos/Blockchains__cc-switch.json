@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T15:50:40Z",
  "description": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode, OpenClaw, Grok Build & Hermes Agent. Only official website: ccswitch.io",
  "commit": "ba8c1cd611b172054d2bf4859edef20549f4cf4c",
- "indexed_at": "2026-12-22T09:32:00Z",
+ "indexed_at": "2026-12-23T09:04:03Z",
  "status": "ok",
  "clone_kb": 83120,
- "seconds": 6.8,
+ "seconds": 5.4,
  "files_scanned": 1170,
  "languages": {
   "TypeScript": 603,

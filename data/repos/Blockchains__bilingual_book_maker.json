@@ -8,10 +8,10 @@
  "pushed_at": "2026-09-30T20:24:12Z",
  "description": "Make bilingual epub books Using AI translate",
  "commit": "e1027a4823e98f668ef950740b6f805ec30bd3b2",
- "indexed_at": "2026-12-22T09:39:28Z",
+ "indexed_at": "2026-12-23T09:09:44Z",
  "status": "ok",
  "clone_kb": 12832,
- "seconds": 2.4,
+ "seconds": 3.3,
  "files_scanned": 280,
  "languages": {
   "Python": 177,
