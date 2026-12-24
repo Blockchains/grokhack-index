@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T16:08:12Z",
  "description": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end.",
  "commit": "c68786e9bc525574daa9914b23de05daf9ca4ca0",
- "indexed_at": "2026-12-23T09:04:01Z",
+ "indexed_at": "2026-12-24T09:18:25Z",
  "status": "ok",
  "clone_kb": 423996,
- "seconds": 36.3,
+ "seconds": 26.0,
  "files_scanned": 4014,
  "languages": {
   "Python": 1699,
