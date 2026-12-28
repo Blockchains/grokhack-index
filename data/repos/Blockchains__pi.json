@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T00:44:54Z",
  "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
  "commit": "83692682f095528f8b71652ddacff7075e36e893",
- "indexed_at": "2026-12-27T09:28:53Z",
+ "indexed_at": "2026-12-28T10:23:44Z",
  "status": "ok",
- "clone_kb": 36028,
- "seconds": 7.8,
+ "clone_kb": 36024,
+ "seconds": 4.4,
  "files_scanned": 1811,
  "languages": {
   "TypeScript": 1552,
