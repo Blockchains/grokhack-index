@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T01:30:10Z",
  "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
  "commit": "feb04ca0a57cda6d0b3a69c62578f0af44d388fc",
- "indexed_at": "2026-12-31T09:53:35Z",
+ "indexed_at": "2027-01-01T10:15:29Z",
  "status": "ok",
  "clone_kb": 110044,
- "seconds": 9.4,
+ "seconds": 18.3,
  "files_scanned": 1407,
  "languages": {
   "JavaScript": 1261,
@@ -52,12 +52,6 @@
  "packages": [],
  "snippets": [
   {
-   "path": "server/utils/AiProviders/xai/index.js",
-   "start": 16,
-   "end": 39,
-   "code": "    if (!process.env.XAI_LLM_API_KEY)\n      throw new Error(\"No xAI API key was set.\");\n    this.className = \"XAiLLM\";\n    const { OpenAI: OpenAIApi } = require(\"openai\");\n\n    this.openai = new OpenAIApi({\n      baseURL: \"https://api.x.ai/v1\",\n      apiKey: process.env.XAI_LLM_API_KEY,\n    });\n    this.model =\n      modelPreference || process.env.XAI_LLM_MODEL_PREF || \"grok-beta\";\n    this.limits = {\n      history: this.promptWindowLimit() * 0.15,\n      system: this.promptWindowLimit() * 0.15,\n      user: this.promptWindowLimit() * 0.7,\n    };\n\n    this.embedder = embedder ?? new NativeEmbedder();\n    this.log(\n      `Initialized ${this.model} with context window ${this.promptWindowLimit()}`\n    );\n  }\n\n  log(text, ...args) {"
-  },
-  {
    "path": "server/utils/agents/aibitat/providers/xai.js",
    "start": 16,
    "end": 39,
@@ -70,6 +64,12 @@
    "code": "          apiKey: process.env.DEEPSEEK_API_KEY ?? null,\n          ...config,\n        });\n      case \"xai\":\n        return new ChatOpenAI({\n          configuration: {\n            baseURL: \"https://api.x.ai/v1\",\n          },\n          apiKey: process.env.XAI_LLM_API_KEY ?? null,\n          ...config,\n        });\n      case \"zai\":\n        return new ChatOpenAI({\n          configuration: {\n            baseURL: \"https://api.z.ai/api/paas/v4\",\n          },\n          apiKey: process.env.ZAI_API_KEY ?? null,\n          ...config,\n        });\n      case \"novita\":\n        return new ChatOpenAI({\n          configuration: {\n            baseURL: \"https://api.novita.ai/v3/openai\",\n          },"
   },
   {
+   "path": "server/utils/AiProviders/xai/index.js",
+   "start": 16,
+   "end": 39,
+   "code": "    if (!process.env.XAI_LLM_API_KEY)\n      throw new Error(\"No xAI API key was set.\");\n    this.className = \"XAiLLM\";\n    const { OpenAI: OpenAIApi } = require(\"openai\");\n\n    this.openai = new OpenAIApi({\n      baseURL: \"https://api.x.ai/v1\",\n      apiKey: process.env.XAI_LLM_API_KEY,\n    });\n    this.model =\n      modelPreference || process.env.XAI_LLM_MODEL_PREF || \"grok-beta\";\n    this.limits = {\n      history: this.promptWindowLimit() * 0.15,\n      system: this.promptWindowLimit() * 0.15,\n      user: this.promptWindowLimit() * 0.7,\n    };\n\n    this.embedder = embedder ?? new NativeEmbedder();\n    this.log(\n      `Initialized ${this.model} with context window ${this.promptWindowLimit()}`\n    );\n  }\n\n  log(text, ...args) {"
+  },
+  {
    "path": "server/utils/helpers/customModels.js",
    "start": 841,
    "end": 864,
@@ -77,6 +77,63 @@
   }
  ],
  "files": [
+  {
+   "path": "docker/.env.example",
+   "kind": "config",
+   "lang": null,
+   "lines": 584,
+   "endpoints": [],
+   "models": [
+    "grok-beta"
+   ],
+   "env": [
+    "XAI_LLM_API_KEY",
+    "XAI_LLM_MODEL_PREF"
+   ],
+   "features": [
+    "anthropic_compatible",
+    "embeddings",
+    "mcp"
+   ]
+  },
+  {
+   "path": "frontend/src/hooks/useGetProvidersModels.js",
+   "kind": "source",
+   "lang": "JavaScript",
+   "lines": 93,
+   "endpoints": [],
+   "models": [
+    "grok-beta"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "frontend/src/pages/OnboardingFlow/Steps/LLMPreference/index.jsx",
+   "kind": "source",
+   "lang": "JavaScript",
+   "lines": 486,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "frontend/src/pages/GeneralSettings/LLMPreference/index.jsx",
+   "kind": "source",
+   "lang": "JavaScript",
+   "lines": 590,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
   {
    "path": "server/.env.example",
    "kind": "config",
@@ -94,39 +151,6 @@
     "anthropic_compatible",
     "embeddings",
     "mcp"
-   ]
-  },
-  {
-   "path": "server/utils/AiProviders/xai/index.js",
-   "kind": "source",
-   "lang": "JavaScript",
-   "lines": 208,
-   "endpoints": [],
-   "models": [
-    "grok-beta"
-   ],
-   "env": [
-    "XAI_LLM_API_KEY",
-    "XAI_LLM_MODEL_PREF"
-   ],
-   "features": [
-    "openai_compatible",
-    "streaming",
-    "vision"
-   ]
-  },
-  {
-   "path": "server/utils/AiProviders/modelMap/legacy.js",
-   "kind": "source",
-   "lang": "JavaScript",
-   "lines": 162,
-   "endpoints": [],
-   "models": [
-    "grok-beta"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
    ]
   },
   {
@@ -184,6 +208,39 @@
    ]
   },
   {
+   "path": "server/utils/AiProviders/modelMap/legacy.js",
+   "kind": "source",
+   "lang": "JavaScript",
+   "lines": 162,
+   "endpoints": [],
+   "models": [
+    "grok-beta"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "server/utils/AiProviders/xai/index.js",
+   "kind": "source",
+   "lang": "JavaScript",
+   "lines": 208,
+   "endpoints": [],
+   "models": [
+    "grok-beta"
+   ],
+   "env": [
+    "XAI_LLM_API_KEY",
+    "XAI_LLM_MODEL_PREF"
+   ],
+   "features": [
+    "openai_compatible",
+    "streaming",
+    "vision"
+   ]
+  },
+  {
    "path": "server/utils/helpers/customModels.js",
    "kind": "source",
    "lang": "JavaScript",
@@ -202,63 +259,6 @@
     "embeddings",
     "openai_compatible",
     "voice_realtime"
-   ]
-  },
-  {
-   "path": "docker/.env.example",
-   "kind": "config",
-   "lang": null,
-   "lines": 584,
-   "endpoints": [],
-   "models": [
-    "grok-beta"
-   ],
-   "env": [
-    "XAI_LLM_API_KEY",
-    "XAI_LLM_MODEL_PREF"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "embeddings",
-    "mcp"
-   ]
-  },
-  {
-   "path": "frontend/src/hooks/useGetProvidersModels.js",
-   "kind": "source",
-   "lang": "JavaScript",
-   "lines": 93,
-   "endpoints": [],
-   "models": [
-    "grok-beta"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "frontend/src/pages/OnboardingFlow/Steps/LLMPreference/index.jsx",
-   "kind": "source",
-   "lang": "JavaScript",
-   "lines": 486,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "frontend/src/pages/GeneralSettings/LLMPreference/index.jsx",
-   "kind": "source",
-   "lang": "JavaScript",
-   "lines": 590,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
    ]
   }
  ]

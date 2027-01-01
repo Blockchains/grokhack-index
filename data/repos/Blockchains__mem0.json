@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-01T20:07:39Z",
  "description": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.",
  "commit": "abb81c88e1f738a8117d8293530fbc31a5ef8fd9",
- "indexed_at": "2026-12-31T09:50:58Z",
+ "indexed_at": "2027-01-01T10:12:02Z",
  "status": "ok",
  "clone_kb": 57912,
- "seconds": 17.1,
+ "seconds": 18.3,
  "files_scanned": 1603,
  "languages": {
   "TypeScript": 591,
@@ -22,8 +22,8 @@
  "grok_files_by_kind": {
   "test": 3,
   "source": 2,
-  "example": 1,
-  "doc": 2
+  "doc": 2,
+  "example": 1
  },
  "hosts": {
   "api.x.ai": 7
@@ -32,8 +32,8 @@
  "models": {
   "grok-4.3": 6,
   "grok-420-reasoning": 1,
-  "grok-3-beta": 1,
-  "grok-2-latest": 1
+  "grok-2-latest": 1,
+  "grok-3-beta": 1
  },
  "env_vars": {
   "XAI_API_BASE": 6,
@@ -77,6 +77,36 @@
  ],
  "files": [
   {
+   "path": "tests/llms/test_xai.py",
+   "kind": "test",
+   "lang": "Python",
+   "lines": 215,
+   "endpoints": [],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [
+    "XAI_API_BASE"
+   ],
+   "features": [
+    "structured_output",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "mem0-ts/src/oss/tests/config-manager.test.ts",
+   "kind": "test",
+   "lang": "TypeScript",
+   "lines": 921,
+   "endpoints": [],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "embeddings"
+   ]
+  },
+  {
    "path": "mem0-ts/src/oss/tests/xai.test.ts",
    "kind": "test",
    "lang": "TypeScript",
@@ -97,19 +127,6 @@
    ]
   },
   {
-   "path": "mem0-ts/src/oss/tests/config-manager.test.ts",
-   "kind": "test",
-   "lang": "TypeScript",
-   "lines": 921,
-   "endpoints": [],
-   "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "embeddings"
-   ]
-  },
-  {
    "path": "mem0-ts/src/oss/src/llms/xai.ts",
    "kind": "source",
    "lang": "TypeScript",
@@ -123,23 +140,6 @@
     "XAI_API_KEY"
    ],
    "features": []
-  },
-  {
-   "path": "tests/llms/test_xai.py",
-   "kind": "test",
-   "lang": "Python",
-   "lines": 215,
-   "endpoints": [],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [
-    "XAI_API_BASE"
-   ],
-   "features": [
-    "structured_output",
-    "tool_calling"
-   ]
   },
   {
    "path": "mem0/llms/xai.py",
@@ -158,40 +158,6 @@
     "openai_compatible",
     "structured_output",
     "tool_calling"
-   ]
-  },
-  {
-   "path": "examples/misc/movie_recommendation_grok3.py",
-   "kind": "example",
-   "lang": "Python",
-   "lines": 80,
-   "endpoints": [],
-   "models": [
-    "grok-3-beta"
-   ],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "embeddings",
-    "openai_compatible"
-   ]
-  },
-  {
-   "path": "docs/components/llms/models/xAI.mdx",
-   "kind": "doc",
-   "lang": null,
-   "lines": 69,
-   "endpoints": [],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [
-    "XAI_API_BASE",
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "embeddings"
    ]
   },
   {
@@ -218,6 +184,40 @@
     "tool_calling",
     "vision",
     "voice_realtime"
+   ]
+  },
+  {
+   "path": "docs/components/llms/models/xAI.mdx",
+   "kind": "doc",
+   "lang": null,
+   "lines": 69,
+   "endpoints": [],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [
+    "XAI_API_BASE",
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "embeddings"
+   ]
+  },
+  {
+   "path": "examples/misc/movie_recommendation_grok3.py",
+   "kind": "example",
+   "lang": "Python",
+   "lines": 80,
+   "endpoints": [],
+   "models": [
+    "grok-3-beta"
+   ],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "embeddings",
+    "openai_compatible"
    ]
   }
  ]

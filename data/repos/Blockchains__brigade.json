@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-03T08:46:07Z",
  "description": "Brigade \u2014 Your personal intelligence, built enterprise-grade",
  "commit": "4c2a18fba9a7224fbddd07557ad3933866f60495",
- "indexed_at": "2026-12-31T09:54:30Z",
+ "indexed_at": "2027-01-01T10:16:26Z",
  "status": "ok",
  "clone_kb": 73640,
- "seconds": 5.8,
+ "seconds": 4.4,
  "files_scanned": 1540,
  "languages": {
   "TypeScript": 1399,
@@ -20,9 +20,9 @@
  },
  "grok_files": 8,
  "grok_files_by_kind": {
-  "doc": 1,
   "test": 2,
-  "source": 5
+  "source": 5,
+  "doc": 1
  },
  "hosts": {
   "api.x.ai": 4
@@ -72,31 +72,19 @@
    "code": "\tconst body: Record<string, unknown> = { model: p.model, prompt: p.prompt };\n\tif (p.imageDataUrl) body.image = { url: p.imageDataUrl };\n\tif (p.durationSeconds !== undefined) body.duration = p.durationSeconds;\n\tif (p.aspectRatio) body.aspect_ratio = p.aspectRatio;\n\tif (p.resolution) body.resolution = p.resolution;\n\n\tconst res = await p.fetchFn(\"https://api.x.ai/v1/videos/generations\", {\n\t\tmethod: \"POST\",\n\t\theaders: { Authorization: `Bearer ${p.apiKey}`, \"Content-Type\": \"application/json\" },\n\t\tbody: JSON.stringify(body),\n\t\tsignal: withTimeout(p.signal, REQUEST_TIMEOUT_MS),\n\t});\n\tif (!res.ok) throw new Error(`HTTP ${res.status} ${(await safeText(res)).slice(0, 200)}`);\n\tconst submit = (await safeJson(res)) as { request_id?: string };\n\tconst id = submit.request_id;\n\tif (!id) throw new Error(\"xAI video submit returned no request_id.\");\n\n\tconst url = await pollUntil(\n\t\tasync () => {\n\t\t\tconst r = await p.fetchFn(`https://api.x.ai/v1/videos/${encodeURIComponent(id)}`, {\n\t\t\t\theaders: { Authorization: `Bearer ${p.apiKey}` },\n\t\t\t\tsignal: withTimeout(p.signal, REQUEST_TIMEOUT_MS),\n\t\t\t});\n\t\t\tif (!r.ok) throw new Error(`HTTP ${r.status} ${(await safeText(r)).slice(0, 200)}`);"
   },
   {
-   "path": "src/providers/catalog.ts",
-   "start": 232,
-   "end": 255,
-   "code": "\t},\n\t{\n\t\tid: \"xai\",\n\t\tname: \"xAI\",\n\t\tdescription: \"Grok models\",\n\t\tkeyUrl: \"https://console.x.ai\",\n\t\tenvVar: \"XAI_API_KEY\",\n\t\tbilling: \"metered\",\n\t},\n\t{\n\t\tid: \"deepseek\",\n\t\tname: \"DeepSeek\",\n\t\tdescription: \"Cheap reasoning models\",\n\t\tkeyUrl: \"https://platform.deepseek.com/api_keys\",\n\t\tenvVar: \"DEEPSEEK_API_KEY\",\n\t\tbilling: \"metered\",\n\t},\n\t{\n\t\tid: \"mistral\",\n\t\tname: \"Mistral\",\n\t\tdescription: \"European, strong open-weight roots\",\n\t\tkeyUrl: \"https://console.mistral.ai/api-keys\",\n\t\tenvVar: \"MISTRAL_API_KEY\",\n\t\tbilling: \"metered\","
-  },
-  {
    "path": "src/providers/validate-key.ts",
    "start": 102,
    "end": 125,
    "code": "\t\t\treturn {\n\t\t\t\turl: \"https://api.cerebras.ai/v1/models\",\n\t\t\t\tinit: { method: \"GET\", headers: { Authorization: `Bearer ${apiKey}` } },\n\t\t\t};\n\t\tcase \"xai\":\n\t\t\treturn {\n\t\t\t\turl: \"https://api.x.ai/v1/models\",\n\t\t\t\tinit: { method: \"GET\", headers: { Authorization: `Bearer ${apiKey}` } },\n\t\t\t};\n\t\tcase \"deepseek\":\n\t\t\treturn {\n\t\t\t\turl: \"https://api.deepseek.com/v1/models\",\n\t\t\t\tinit: { method: \"GET\", headers: { Authorization: `Bearer ${apiKey}` } },\n\t\t\t};\n\t\tcase \"mistral\":\n\t\t\treturn {\n\t\t\t\turl: \"https://api.mistral.ai/v1/models\",\n\t\t\t\tinit: { method: \"GET\", headers: { Authorization: `Bearer ${apiKey}` } },\n\t\t\t};\n\t\tdefault:\n\t\t\treturn null;\n\t}\n}\n"
+  },
+  {
+   "path": "src/providers/catalog.ts",
+   "start": 232,
+   "end": 255,
+   "code": "\t},\n\t{\n\t\tid: \"xai\",\n\t\tname: \"xAI\",\n\t\tdescription: \"Grok models\",\n\t\tkeyUrl: \"https://console.x.ai\",\n\t\tenvVar: \"XAI_API_KEY\",\n\t\tbilling: \"metered\",\n\t},\n\t{\n\t\tid: \"deepseek\",\n\t\tname: \"DeepSeek\",\n\t\tdescription: \"Cheap reasoning models\",\n\t\tkeyUrl: \"https://platform.deepseek.com/api_keys\",\n\t\tenvVar: \"DEEPSEEK_API_KEY\",\n\t\tbilling: \"metered\",\n\t},\n\t{\n\t\tid: \"mistral\",\n\t\tname: \"Mistral\",\n\t\tdescription: \"European, strong open-weight roots\",\n\t\tkeyUrl: \"https://console.mistral.ai/api-keys\",\n\t\tenvVar: \"MISTRAL_API_KEY\",\n\t\tbilling: \"metered\","
   }
  ],
  "files": [
-  {
-   "path": "skills/summarize/SKILL.md",
-   "kind": "doc",
-   "lang": null,
-   "lines": 87,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": []
-  },
   {
    "path": "src/agents/github-copilot-routing.test.ts",
    "kind": "test",
@@ -164,6 +152,20 @@
    ]
   },
   {
+   "path": "src/providers/validate-key.ts",
+   "kind": "source",
+   "lang": "TypeScript",
+   "lines": 233,
+   "endpoints": [
+    "/v1/models"
+   ],
+   "models": [],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
    "path": "src/providers/catalog.test.ts",
    "kind": "test",
    "lang": "TypeScript",
@@ -194,18 +196,16 @@
    ]
   },
   {
-   "path": "src/providers/validate-key.ts",
-   "kind": "source",
-   "lang": "TypeScript",
-   "lines": 233,
-   "endpoints": [
-    "/v1/models"
-   ],
+   "path": "skills/summarize/SKILL.md",
+   "kind": "doc",
+   "lang": null,
+   "lines": 87,
+   "endpoints": [],
    "models": [],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": []
   }
  ]
 }

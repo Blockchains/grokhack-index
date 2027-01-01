@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T15:56:58Z",
  "description": "AI gateway / AI control plane / AI proxy written in Go. Unified OpenAI-compatible and Anthropic-compatible API for OpenAI, Anthropic, Gemini, Groq, xAI, Ollama, vLLM and more. A LiteLLM alternative with observability, guardrails, streaming, cost tracking, intelligent routing, sticky sessions, failover, real-time logs and usage tracking. Prod ready.",
  "commit": "d26539f9ce0bae9709b9e58a5b32167e7cb6b20a",
- "indexed_at": "2026-12-31T09:50:37Z",
+ "indexed_at": "2027-01-01T10:11:36Z",
  "status": "ok",
  "clone_kb": 54780,
- "seconds": 3.9,
+ "seconds": 3.4,
  "files_scanned": 2171,
  "languages": {
   "Go": 1593,
@@ -22,9 +22,9 @@
  "grok_files": 48,
  "grok_files_by_kind": {
   "test": 29,
-  "config": 1,
+  "source": 6,
   "doc": 12,
-  "source": 6
+  "config": 1
  },
  "hosts": {
   "api.x.ai": 8
@@ -34,8 +34,8 @@
   "/v1/chat/completions": 12,
   "/v1/responses": 12,
   "/v1/embeddings": 8,
-  "/v1/realtime": 8,
   "/v1/messages": 8,
+  "/v1/realtime": 8,
   "/v1/images/generations": 7,
   "/v1/audio/speech": 6,
   "/v1/audio/transcriptions": 6,
@@ -45,8 +45,8 @@
  },
  "models": {
   "grok-3-mini": 17,
-  "grok-3": 9,
   "grok-4.3": 9,
+  "grok-3": 9,
   "grok-4.6": 6,
   "grok-imagine-image": 6,
   "grok-4.5": 5,
@@ -54,16 +54,16 @@
   "grok-imagine": 4,
   "grok-2": 4,
   "grok-2-image": 4,
+  "grok-4.20": 3,
   "grok-4.20-0309-reasoning": 3,
   "grok-4.20-multi-agent-0309": 3,
   "grok-4.7": 3,
   "grok-imagine-video": 3,
-  "grok-4.20": 3,
+  "grok-4.5-latest": 2,
   "grok-imagine-image-2.0": 2,
+  "grok-imagine-image-2026-03-02": 2,
   "grok-imagine-image-quality": 2,
   "grok-imagine-video-1.5": 2,
-  "grok-4.5-latest": 2,
-  "grok-imagine-image-2026-03-02": 2,
   "grok-4.20-0309": 1,
   "grok-4.20-beta": 1,
   "grok-4.20-beta-0309": 1,
@@ -101,15 +101,15 @@
   "grok-imagine-image-quality-latest": 1,
   "grok-imagine-video-1.5-2026-05-30": 1,
   "grok-imagine-video-1.5-preview": 1,
-  "grok-4.3-fast": 1,
-  "grok-4": 1,
-  "grok-2-1212": 1
+  "grok-2-1212": 1,
+  "grok-2-mini": 1,
+  "grok-4.10": 1
  },
  "env_vars": {
   "XAI_API_KEY": 7,
   "XAI_MODELS": 3,
-  "XAI_BASE_URL": 1,
-  "QA_XAI_OK": 1
+  "QA_XAI_OK": 1,
+  "XAI_BASE_URL": 1
  },
  "features": {
   "embeddings": 3,
@@ -144,46 +144,6 @@
  ],
  "files": [
   {
-   "path": "config/config_test.go",
-   "kind": "test",
-   "lang": "Go",
-   "lines": 1756,
-   "endpoints": [],
-   "models": [],
-   "env": [
-    "XAI_API_KEY",
-    "XAI_BASE_URL",
-    "XAI_MODELS"
-   ],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "config/config.example.yaml",
-   "kind": "config",
-   "lang": null,
-   "lines": 836,
-   "endpoints": [
-    "/v1/chat/completions",
-    "/v1/embeddings",
-    "/v1/models",
-    "/v1/realtime",
-    "/v1/responses"
-   ],
-   "models": [
-    "grok-3"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "embeddings",
-    "grpc",
-    "mcp",
-    "voice_realtime"
-   ]
-  },
-  {
    "path": "tests/contract/usage_contract_test.go",
    "kind": "test",
    "lang": "Go",
@@ -213,78 +173,10 @@
    ]
   },
   {
-   "path": "tests/contract/testdata/golden/xai/models.golden.json",
+   "path": "tests/contract/testdata/xai/responses_stream.txt",
    "kind": "test",
    "lang": null,
-   "lines": 407,
-   "endpoints": [],
-   "models": [
-    "grok-4.20-0309-non-reasoning",
-    "grok-4.20-0309-reasoning",
-    "grok-4.20-multi-agent-0309",
-    "grok-4.3",
-    "grok-4.5",
-    "grok-4.6",
-    "grok-4.7",
-    "grok-imagine-image",
-    "grok-imagine-image-2.0",
-    "grok-imagine-image-quality",
-    "grok-imagine-video",
-    "grok-imagine-video-1.5"
-   ],
-   "env": [],
-   "features": [
-    "image_generation",
-    "reasoning"
-   ]
-  },
-  {
-   "path": "tests/contract/testdata/golden/xai/responses.golden.json",
-   "kind": "test",
-   "lang": null,
-   "lines": 52,
-   "endpoints": [],
-   "models": [
-    "grok-3-mini"
-   ],
-   "env": [],
-   "features": [
-    "reasoning"
-   ]
-  },
-  {
-   "path": "tests/contract/testdata/golden/xai/chat_completion_stream.golden.json",
-   "kind": "test",
-   "lang": null,
-   "lines": 4401,
-   "endpoints": [],
-   "models": [
-    "grok-3-mini"
-   ],
-   "env": [],
-   "features": [
-    "reasoning"
-   ]
-  },
-  {
-   "path": "tests/contract/testdata/golden/xai/chat_with_params.golden.json",
-   "kind": "test",
-   "lang": null,
-   "lines": 39,
-   "endpoints": [],
-   "models": [
-    "grok-3-mini"
-   ],
-   "env": [],
-   "features": [
-    "reasoning"
-   ]
-  },
-  {
-   "path": "tests/contract/testdata/golden/xai/responses_stream.golden.json",
-   "kind": "test",
-   "lang": null,
-   "lines": 2555,
+   "lines": 587,
    "endpoints": [],
    "models": [
     "grok-3-mini"
@@ -293,20 +185,6 @@
    "features": [
     "reasoning",
     "tool_calling"
-   ]
-  },
-  {
-   "path": "tests/contract/testdata/golden/xai/chat_completion.golden.json",
-   "kind": "test",
-   "lang": null,
-   "lines": 39,
-   "endpoints": [],
-   "models": [
-    "grok-3-mini"
-   ],
-   "env": [],
-   "features": [
-    "reasoning"
    ]
   },
   {
@@ -324,21 +202,7 @@
    ]
   },
   {
-   "path": "tests/contract/testdata/xai/chat_with_params.json",
-   "kind": "test",
-   "lang": null,
-   "lines": 38,
-   "endpoints": [],
-   "models": [
-    "grok-3-mini"
-   ],
-   "env": [],
-   "features": [
-    "reasoning"
-   ]
-  },
-  {
-   "path": "tests/contract/testdata/xai/responses_stream.txt",
+   "path": "tests/contract/testdata/xai/chat_completion_stream.txt",
    "kind": "test",
    "lang": null,
    "lines": 587,
@@ -348,23 +212,7 @@
    ],
    "env": [],
    "features": [
-    "reasoning",
-    "tool_calling"
-   ]
-  },
-  {
-   "path": "tests/contract/testdata/xai/responses.json",
-   "kind": "test",
-   "lang": null,
-   "lines": 81,
-   "endpoints": [],
-   "models": [
-    "grok-3-mini"
-   ],
-   "env": [],
-   "features": [
-    "reasoning",
-    "tool_calling"
+    "reasoning"
    ]
   },
   {
@@ -422,10 +270,25 @@
    ]
   },
   {
-   "path": "tests/contract/testdata/xai/chat_completion_stream.txt",
+   "path": "tests/contract/testdata/xai/responses.json",
    "kind": "test",
    "lang": null,
-   "lines": 587,
+   "lines": 81,
+   "endpoints": [],
+   "models": [
+    "grok-3-mini"
+   ],
+   "env": [],
+   "features": [
+    "reasoning",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "tests/contract/testdata/xai/chat_with_params.json",
+   "kind": "test",
+   "lang": null,
+   "lines": 38,
    "endpoints": [],
    "models": [
     "grok-3-mini"
@@ -436,21 +299,100 @@
    ]
   },
   {
-   "path": "tests/e2e/manage-release-e2e-stack.sh",
+   "path": "tests/contract/testdata/golden/xai/chat_completion_stream.golden.json",
    "kind": "test",
    "lang": null,
-   "lines": 549,
+   "lines": 4401,
    "endpoints": [],
    "models": [
-    "grok-4.3"
+    "grok-3-mini"
    ],
-   "env": [
-    "XAI_MODELS"
-   ],
+   "env": [],
    "features": [
-    "anthropic_compatible",
-    "mcp",
-    "voice_realtime"
+    "reasoning"
+   ]
+  },
+  {
+   "path": "tests/contract/testdata/golden/xai/models.golden.json",
+   "kind": "test",
+   "lang": null,
+   "lines": 407,
+   "endpoints": [],
+   "models": [
+    "grok-4.20-0309-non-reasoning",
+    "grok-4.20-0309-reasoning",
+    "grok-4.20-multi-agent-0309",
+    "grok-4.3",
+    "grok-4.5",
+    "grok-4.6",
+    "grok-4.7",
+    "grok-imagine-image",
+    "grok-imagine-image-2.0",
+    "grok-imagine-image-quality",
+    "grok-imagine-video",
+    "grok-imagine-video-1.5"
+   ],
+   "env": [],
+   "features": [
+    "image_generation",
+    "reasoning"
+   ]
+  },
+  {
+   "path": "tests/contract/testdata/golden/xai/chat_completion.golden.json",
+   "kind": "test",
+   "lang": null,
+   "lines": 39,
+   "endpoints": [],
+   "models": [
+    "grok-3-mini"
+   ],
+   "env": [],
+   "features": [
+    "reasoning"
+   ]
+  },
+  {
+   "path": "tests/contract/testdata/golden/xai/chat_with_params.golden.json",
+   "kind": "test",
+   "lang": null,
+   "lines": 39,
+   "endpoints": [],
+   "models": [
+    "grok-3-mini"
+   ],
+   "env": [],
+   "features": [
+    "reasoning"
+   ]
+  },
+  {
+   "path": "tests/contract/testdata/golden/xai/responses.golden.json",
+   "kind": "test",
+   "lang": null,
+   "lines": 52,
+   "endpoints": [],
+   "models": [
+    "grok-3-mini"
+   ],
+   "env": [],
+   "features": [
+    "reasoning"
+   ]
+  },
+  {
+   "path": "tests/contract/testdata/golden/xai/responses_stream.golden.json",
+   "kind": "test",
+   "lang": null,
+   "lines": 2555,
+   "endpoints": [],
+   "models": [
+    "grok-3-mini"
+   ],
+   "env": [],
+   "features": [
+    "reasoning",
+    "tool_calling"
    ]
   },
   {
@@ -492,6 +434,45 @@
    ]
   },
   {
+   "path": "tests/e2e/manage-release-e2e-stack.sh",
+   "kind": "test",
+   "lang": null,
+   "lines": 549,
+   "endpoints": [],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [
+    "XAI_MODELS"
+   ],
+   "features": [
+    "anthropic_compatible",
+    "mcp",
+    "voice_realtime"
+   ]
+  },
+  {
+   "path": "cmd/recordapi/main.go",
+   "kind": "source",
+   "lang": "Go",
+   "lines": 558,
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/embeddings",
+    "/v1/models",
+    "/v1/responses"
+   ],
+   "models": [],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "anthropic_compatible",
+    "embeddings",
+    "streaming"
+   ]
+  },
+  {
    "path": "cmd/gomodel/docs/docs.go",
    "kind": "doc",
    "lang": "Go",
@@ -528,318 +509,43 @@
    ]
   },
   {
-   "path": "cmd/recordapi/main.go",
-   "kind": "source",
-   "lang": "Go",
-   "lines": 558,
+   "path": "config/config.example.yaml",
+   "kind": "config",
+   "lang": null,
+   "lines": 836,
    "endpoints": [
     "/v1/chat/completions",
     "/v1/embeddings",
     "/v1/models",
+    "/v1/realtime",
     "/v1/responses"
    ],
-   "models": [],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "anthropic_compatible",
-    "embeddings",
-    "streaming"
-   ]
-  },
-  {
-   "path": "internal/usage/extractor_test.go",
-   "kind": "test",
-   "lang": "Go",
-   "lines": 1007,
-   "endpoints": [
-    "/v1/batches",
-    "/v1/chat/completions",
-    "/v1/embeddings",
-    "/v1/responses"
-   ],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [],
-   "features": [
-    "embeddings",
-    "streaming"
-   ]
-  },
-  {
-   "path": "internal/usage/stream_observer_test.go",
-   "kind": "test",
-   "lang": "Go",
-   "lines": 776,
-   "endpoints": [
-    "/v1/chat/completions",
-    "/v1/messages",
-    "/v1/responses"
-   ],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "internal/usage/cost_test.go",
-   "kind": "test",
-   "lang": "Go",
-   "lines": 878,
-   "endpoints": [],
-   "models": [
-    "grok-3-mini"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "reasoning",
-    "tool_calling"
-   ]
-  },
-  {
-   "path": "internal/usage/cost.go",
-   "kind": "source",
-   "lang": "Go",
-   "lines": 773,
-   "endpoints": [],
-   "models": [
-    "grok-imagine"
-   ],
-   "env": [],
-   "features": [
-    "anthropic_compatible",
-    "image_generation",
-    "tool_calling"
-   ]
-  },
-  {
-   "path": "internal/gateway/batch_usage_test.go",
-   "kind": "test",
-   "lang": "Go",
-   "lines": 135,
-   "endpoints": [],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [],
-   "features": []
-  },
-  {
-   "path": "internal/providers/config_test.go",
-   "kind": "test",
-   "lang": "Go",
-   "lines": 1609,
-   "endpoints": [],
    "models": [
     "grok-3"
    ],
    "env": [],
    "features": [
-    "anthropic_compatible"
-   ]
-  },
-  {
-   "path": "internal/providers/realtime_url_test.go",
-   "kind": "test",
-   "lang": "Go",
-   "lines": 172,
-   "endpoints": [
-    "/v1/realtime"
-   ],
-   "models": [],
-   "env": [],
-   "features": [
-    "openai_compatible",
-    "voice_realtime"
-   ]
-  },
-  {
-   "path": "internal/providers/router_image_edits_test.go",
-   "kind": "test",
-   "lang": "Go",
-   "lines": 128,
-   "endpoints": [],
-   "models": [
-    "grok-imagine-image"
-   ],
-   "env": [],
-   "features": [
     "anthropic_compatible",
-    "image_generation"
-   ]
-  },
-  {
-   "path": "internal/providers/bedrockmantle/config_test.go",
-   "kind": "test",
-   "lang": "Go",
-   "lines": 95,
-   "endpoints": [
-    "/v1/responses"
-   ],
-   "models": [
-    "grok-4.3-fast"
-   ],
-   "env": [],
-   "features": []
-  },
-  {
-   "path": "internal/providers/bedrockmantle/routing.go",
-   "kind": "source",
-   "lang": "Go",
-   "lines": 47,
-   "endpoints": [
-    "/v1/models"
-   ],
-   "models": [
-    "grok-4.3"
-   ],
-   "env": [],
-   "features": []
-  },
-  {
-   "path": "internal/providers/xai/realtime_test.go",
-   "kind": "test",
-   "lang": "Go",
-   "lines": 77,
-   "endpoints": [
-    "/v1/realtime"
-   ],
-   "models": [],
-   "env": [],
-   "features": [
-    "voice_realtime"
-   ]
-  },
-  {
-   "path": "internal/providers/xai/realtime.go",
-   "kind": "source",
-   "lang": "Go",
-   "lines": 76,
-   "endpoints": [
-    "/v1/realtime"
-   ],
-   "models": [],
-   "env": [],
-   "features": [
-    "voice_realtime"
-   ]
-  },
-  {
-   "path": "internal/providers/xai/xai.go",
-   "kind": "source",
-   "lang": "Go",
-   "lines": 312,
-   "endpoints": [],
-   "models": [
-    "grok-2",
-    "grok-2-image",
-    "grok-3",
-    "grok-3-mini",
-    "grok-4",
-    "grok-4.20",
-    "grok-4.5",
-    "grok-4.6"
-   ],
-   "env": [],
-   "features": [
     "embeddings",
-    "image_generation",
-    "reasoning",
-    "tool_calling",
+    "grpc",
+    "mcp",
     "voice_realtime"
    ]
   },
   {
-   "path": "internal/providers/xai/images_test.go",
+   "path": "config/config_test.go",
    "kind": "test",
    "lang": "Go",
-   "lines": 87,
+   "lines": 1756,
    "endpoints": [],
-   "models": [
-    "grok-imagine-image"
+   "models": [],
+   "env": [
+    "XAI_API_KEY",
+    "XAI_BASE_URL",
+    "XAI_MODELS"
    ],
-   "env": [],
    "features": [
-    "image_generation",
-    "structured_output"
-   ]
-  },
-  {
-   "path": "internal/providers/xai/xai_test.go",
-   "kind": "test",
-   "lang": "Go",
-   "lines": 711,
-   "endpoints": [
-    "/v1/chat/completions"
-   ],
-   "models": [
-    "grok-2",
-    "grok-2-1212",
-    "grok-2-mini",
-    "grok-3",
-    "grok-3-mini",
-    "grok-4.10",
-    "grok-4.20-0309-non-reasoning",
-    "grok-4.20-0309-reasoning",
-    "grok-4.20-multi-agent-0309",
-    "grok-4.3",
-    "grok-4.5",
-    "grok-4.6",
-    "grok-4.6-latest",
-    "grok-4.7",
-    "grok-4.foo",
-    "grok-99-new"
-   ],
-   "env": [],
-   "features": [
-    "reasoning",
-    "streaming"
-   ]
-  },
-  {
-   "path": "internal/providers/xai/models_test.go",
-   "kind": "test",
-   "lang": "Go",
-   "lines": 107,
-   "endpoints": [],
-   "models": [
-    "grok-4.20-0309-non-reasoning",
-    "grok-4.5",
-    "grok-4.5-latest",
-    "grok-imagine-image",
-    "grok-imagine-image-2026-03-02",
-    "grok-imagine-video"
-   ],
-   "env": [],
-   "features": [
-    "image_generation",
-    "reasoning"
-   ]
-  },
-  {
-   "path": "internal/core/types.go",
-   "kind": "source",
-   "lang": "Go",
-   "lines": 548,
-   "endpoints": [
-    "/v1/models"
-   ],
-   "models": [
-    "grok-imagine"
-   ],
-   "env": [],
-   "features": [
-    "embeddings",
-    "image_generation",
-    "reasoning",
-    "streaming",
-    "tool_calling"
+    "anthropic_compatible"
    ]
   },
   {
@@ -892,33 +598,18 @@
    ]
   },
   {
-   "path": "docs/providers/overview.mdx",
+   "path": "docs/about/benchmark-tools/compare.sh",
    "kind": "doc",
    "lang": null,
-   "lines": 391,
+   "lines": 295,
    "endpoints": [
-    "/v1/audio/speech",
-    "/v1/audio/transcriptions",
-    "/v1/embeddings",
-    "/v1/messages",
-    "/v1/models",
-    "/v1/responses"
+    "/v1/models"
    ],
-   "models": [
-    "grok-3",
-    "grok-4.6"
-   ],
+   "models": [],
    "env": [
     "XAI_API_KEY"
    ],
-   "features": [
-    "anthropic_compatible",
-    "embeddings",
-    "mcp",
-    "reasoning",
-    "streaming",
-    "voice_realtime"
-   ]
+   "features": []
   },
   {
    "path": "docs/providers/oracle.mdx",
@@ -965,39 +656,32 @@
    ]
   },
   {
-   "path": "docs/snippets/provider-credentials-note.mdx",
+   "path": "docs/providers/overview.mdx",
    "kind": "doc",
    "lang": null,
-   "lines": 9,
-   "endpoints": [],
-   "models": [],
+   "lines": 391,
+   "endpoints": [
+    "/v1/audio/speech",
+    "/v1/audio/transcriptions",
+    "/v1/embeddings",
+    "/v1/messages",
+    "/v1/models",
+    "/v1/responses"
+   ],
+   "models": [
+    "grok-3",
+    "grok-4.6"
+   ],
    "env": [
     "XAI_API_KEY"
    ],
-   "features": []
-  },
-  {
-   "path": "docs/advanced/images-api.mdx",
-   "kind": "doc",
-   "lang": null,
-   "lines": 288,
-   "endpoints": [
-    "/v1/chat/completions",
-    "/v1/images/edits",
-    "/v1/images/generations",
-    "/v1/models"
-   ],
-   "models": [
-    "grok-2-image",
-    "grok-imagine-image"
-   ],
-   "env": [],
    "features": [
+    "anthropic_compatible",
     "embeddings",
-    "image_generation",
-    "openai_compatible",
+    "mcp",
+    "reasoning",
     "streaming",
-    "structured_output"
+    "voice_realtime"
    ]
   },
   {
@@ -1025,6 +709,30 @@
     "image_generation",
     "mcp",
     "voice_realtime"
+   ]
+  },
+  {
+   "path": "docs/advanced/images-api.mdx",
+   "kind": "doc",
+   "lang": null,
+   "lines": 288,
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/images/edits",
+    "/v1/images/generations",
+    "/v1/models"
+   ],
+   "models": [
+    "grok-2-image",
+    "grok-imagine-image"
+   ],
+   "env": [],
+   "features": [
+    "embeddings",
+    "image_generation",
+    "openai_compatible",
+    "streaming",
+    "structured_output"
    ]
   },
   {
@@ -1086,17 +794,309 @@
    ]
   },
   {
-   "path": "docs/about/benchmark-tools/compare.sh",
+   "path": "docs/snippets/provider-credentials-note.mdx",
    "kind": "doc",
    "lang": null,
-   "lines": 295,
-   "endpoints": [
-    "/v1/models"
-   ],
+   "lines": 9,
+   "endpoints": [],
    "models": [],
    "env": [
     "XAI_API_KEY"
    ],
+   "features": []
+  },
+  {
+   "path": "internal/providers/router_image_edits_test.go",
+   "kind": "test",
+   "lang": "Go",
+   "lines": 128,
+   "endpoints": [],
+   "models": [
+    "grok-imagine-image"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "image_generation"
+   ]
+  },
+  {
+   "path": "internal/providers/realtime_url_test.go",
+   "kind": "test",
+   "lang": "Go",
+   "lines": 172,
+   "endpoints": [
+    "/v1/realtime"
+   ],
+   "models": [],
+   "env": [],
+   "features": [
+    "openai_compatible",
+    "voice_realtime"
+   ]
+  },
+  {
+   "path": "internal/providers/config_test.go",
+   "kind": "test",
+   "lang": "Go",
+   "lines": 1609,
+   "endpoints": [],
+   "models": [
+    "grok-3"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "internal/providers/xai/models_test.go",
+   "kind": "test",
+   "lang": "Go",
+   "lines": 107,
+   "endpoints": [],
+   "models": [
+    "grok-4.20-0309-non-reasoning",
+    "grok-4.5",
+    "grok-4.5-latest",
+    "grok-imagine-image",
+    "grok-imagine-image-2026-03-02",
+    "grok-imagine-video"
+   ],
+   "env": [],
+   "features": [
+    "image_generation",
+    "reasoning"
+   ]
+  },
+  {
+   "path": "internal/providers/xai/realtime_test.go",
+   "kind": "test",
+   "lang": "Go",
+   "lines": 77,
+   "endpoints": [
+    "/v1/realtime"
+   ],
+   "models": [],
+   "env": [],
+   "features": [
+    "voice_realtime"
+   ]
+  },
+  {
+   "path": "internal/providers/xai/xai_test.go",
+   "kind": "test",
+   "lang": "Go",
+   "lines": 711,
+   "endpoints": [
+    "/v1/chat/completions"
+   ],
+   "models": [
+    "grok-2",
+    "grok-2-1212",
+    "grok-2-mini",
+    "grok-3",
+    "grok-3-mini",
+    "grok-4.10",
+    "grok-4.20-0309-non-reasoning",
+    "grok-4.20-0309-reasoning",
+    "grok-4.20-multi-agent-0309",
+    "grok-4.3",
+    "grok-4.5",
+    "grok-4.6",
+    "grok-4.6-latest",
+    "grok-4.7",
+    "grok-4.foo",
+    "grok-99-new"
+   ],
+   "env": [],
+   "features": [
+    "reasoning",
+    "streaming"
+   ]
+  },
+  {
+   "path": "internal/providers/xai/images_test.go",
+   "kind": "test",
+   "lang": "Go",
+   "lines": 87,
+   "endpoints": [],
+   "models": [
+    "grok-imagine-image"
+   ],
+   "env": [],
+   "features": [
+    "image_generation",
+    "structured_output"
+   ]
+  },
+  {
+   "path": "internal/providers/xai/realtime.go",
+   "kind": "source",
+   "lang": "Go",
+   "lines": 76,
+   "endpoints": [
+    "/v1/realtime"
+   ],
+   "models": [],
+   "env": [],
+   "features": [
+    "voice_realtime"
+   ]
+  },
+  {
+   "path": "internal/providers/xai/xai.go",
+   "kind": "source",
+   "lang": "Go",
+   "lines": 312,
+   "endpoints": [],
+   "models": [
+    "grok-2",
+    "grok-2-image",
+    "grok-3",
+    "grok-3-mini",
+    "grok-4",
+    "grok-4.20",
+    "grok-4.5",
+    "grok-4.6"
+   ],
+   "env": [],
+   "features": [
+    "embeddings",
+    "image_generation",
+    "reasoning",
+    "tool_calling",
+    "voice_realtime"
+   ]
+  },
+  {
+   "path": "internal/providers/bedrockmantle/routing.go",
+   "kind": "source",
+   "lang": "Go",
+   "lines": 47,
+   "endpoints": [
+    "/v1/models"
+   ],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [],
+   "features": []
+  },
+  {
+   "path": "internal/providers/bedrockmantle/config_test.go",
+   "kind": "test",
+   "lang": "Go",
+   "lines": 95,
+   "endpoints": [
+    "/v1/responses"
+   ],
+   "models": [
+    "grok-4.3-fast"
+   ],
+   "env": [],
+   "features": []
+  },
+  {
+   "path": "internal/core/types.go",
+   "kind": "source",
+   "lang": "Go",
+   "lines": 548,
+   "endpoints": [
+    "/v1/models"
+   ],
+   "models": [
+    "grok-imagine"
+   ],
+   "env": [],
+   "features": [
+    "embeddings",
+    "image_generation",
+    "reasoning",
+    "streaming",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "internal/usage/cost_test.go",
+   "kind": "test",
+   "lang": "Go",
+   "lines": 878,
+   "endpoints": [],
+   "models": [
+    "grok-3-mini"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "reasoning",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "internal/usage/cost.go",
+   "kind": "source",
+   "lang": "Go",
+   "lines": 773,
+   "endpoints": [],
+   "models": [
+    "grok-imagine"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible",
+    "image_generation",
+    "tool_calling"
+   ]
+  },
+  {
+   "path": "internal/usage/stream_observer_test.go",
+   "kind": "test",
+   "lang": "Go",
+   "lines": 776,
+   "endpoints": [
+    "/v1/chat/completions",
+    "/v1/messages",
+    "/v1/responses"
+   ],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [],
+   "features": [
+    "anthropic_compatible"
+   ]
+  },
+  {
+   "path": "internal/usage/extractor_test.go",
+   "kind": "test",
+   "lang": "Go",
+   "lines": 1007,
+   "endpoints": [
+    "/v1/batches",
+    "/v1/chat/completions",
+    "/v1/embeddings",
+    "/v1/responses"
+   ],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [],
+   "features": [
+    "embeddings",
+    "streaming"
+   ]
+  },
+  {
+   "path": "internal/gateway/batch_usage_test.go",
+   "kind": "test",
+   "lang": "Go",
+   "lines": 135,
+   "endpoints": [],
+   "models": [
+    "grok-4.3"
+   ],
+   "env": [],
    "features": []
   }
  ]

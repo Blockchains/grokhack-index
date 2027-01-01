@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-03T16:28:55Z",
  "description": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio.",
  "commit": "9327439db69021ab4b0e2776729bf3b58fdb5a87",
- "indexed_at": "2026-12-31T09:54:19Z",
+ "indexed_at": "2027-01-01T10:16:13Z",
  "status": "ok",
  "clone_kb": 166212,
- "seconds": 6.8,
+ "seconds": 8.9,
  "files_scanned": 1887,
  "languages": {
   "Python": 539,
@@ -34,8 +34,8 @@
   "/v1/images/generations": 1
  },
  "models": {
-  "grok-imagine-video": 3,
-  "grok-imagine-image": 3
+  "grok-imagine-image": 3,
+  "grok-imagine-video": 3
  },
  "env_vars": {
   "XAI_API_KEY": 8
@@ -119,46 +119,6 @@
    ]
   },
   {
-   "path": "tools/video/grok_video.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 303,
-   "endpoints": [
-    "/v1/videos",
-    "/v1/videos/generations"
-   ],
-   "models": [
-    "grok-imagine-video"
-   ],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "image_generation",
-    "vision"
-   ]
-  },
-  {
-   "path": "tools/graphics/grok_image.py",
-   "kind": "source",
-   "lang": "Python",
-   "lines": 296,
-   "endpoints": [
-    "/v1/images/edits",
-    "/v1/images/generations"
-   ],
-   "models": [
-    "grok-imagine-image"
-   ],
-   "env": [
-    "XAI_API_KEY"
-   ],
-   "features": [
-    "image_generation",
-    "vision"
-   ]
-  },
-  {
    "path": ".agents/skills/grok-media/SKILL.md",
    "kind": "doc",
    "lang": null,
@@ -208,6 +168,46 @@
    "features": [
     "anthropic_compatible",
     "image_generation"
+   ]
+  },
+  {
+   "path": "tools/video/grok_video.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 303,
+   "endpoints": [
+    "/v1/videos",
+    "/v1/videos/generations"
+   ],
+   "models": [
+    "grok-imagine-video"
+   ],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "image_generation",
+    "vision"
+   ]
+  },
+  {
+   "path": "tools/graphics/grok_image.py",
+   "kind": "source",
+   "lang": "Python",
+   "lines": 296,
+   "endpoints": [
+    "/v1/images/edits",
+    "/v1/images/generations"
+   ],
+   "models": [
+    "grok-imagine-image"
+   ],
+   "env": [
+    "XAI_API_KEY"
+   ],
+   "features": [
+    "image_generation",
+    "vision"
    ]
   }
  ]

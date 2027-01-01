@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T04:50:46Z",
  "description": "AI desktop app for chat, RAG, Skills, MCP tools, and agents. Support multiple LLMs (Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM, Gemini, OpenRouter)",
  "commit": "6b4d6683182b1665fbad750010332d39e47dd761",
- "indexed_at": "2026-12-31T09:50:41Z",
+ "indexed_at": "2027-01-01T10:11:45Z",
  "status": "ok",
  "clone_kb": 70808,
- "seconds": 5.2,
+ "seconds": 8.6,
  "files_scanned": 721,
  "languages": {
   "Kotlin": 683
@@ -49,6 +49,18 @@
   }
  ],
  "files": [
+  {
+   "path": "shared/src/main/kotlin/io/askimo/core/context/ParamKey.kt",
+   "kind": "source",
+   "lang": "Kotlin",
+   "lines": 71,
+   "endpoints": [],
+   "models": [
+    "grok-4"
+   ],
+   "env": [],
+   "features": []
+  },
   {
    "path": "shared/src/main/kotlin/io/askimo/core/providers/ModelProvider.kt",
    "kind": "source",
@@ -91,10 +103,10 @@
    ]
   },
   {
-   "path": "shared/src/main/kotlin/io/askimo/core/context/ParamKey.kt",
-   "kind": "source",
+   "path": "cli/src/test/kotlin/io/askimo/core/providers/xai/XAiModelFactoryTest.kt",
+   "kind": "test",
    "lang": "Kotlin",
-   "lines": 71,
+   "lines": 136,
    "endpoints": [],
    "models": [
     "grok-4"
@@ -119,18 +131,6 @@
     "embeddings",
     "vision"
    ]
-  },
-  {
-   "path": "cli/src/test/kotlin/io/askimo/core/providers/xai/XAiModelFactoryTest.kt",
-   "kind": "test",
-   "lang": "Kotlin",
-   "lines": 136,
-   "endpoints": [],
-   "models": [
-    "grok-4"
-   ],
-   "env": [],
-   "features": []
   }
  ]
 }
