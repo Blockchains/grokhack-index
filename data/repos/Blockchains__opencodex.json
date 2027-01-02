@@ -8,10 +8,10 @@
  "pushed_at": "2026-10-04T16:15:59Z",
  "description": "Universal provider proxy for OpenAI Codex & Claude Code \u2014 use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama\u2026) with Codex CLI, App, SDK, and Claude Code",
  "commit": "249462bf570555aad103957025eea96f7489c7eb",
- "indexed_at": "2027-01-01T10:13:07Z",
+ "indexed_at": "2027-01-02T09:36:34Z",
  "status": "ok",
  "clone_kb": 328024,
- "seconds": 95.5,
+ "seconds": 107.6,
  "files_scanned": 10469,
  "languages": {
   "TypeScript": 4469,
